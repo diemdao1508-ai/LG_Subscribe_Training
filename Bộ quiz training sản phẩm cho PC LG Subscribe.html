@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bộ quiz training sản phẩm cho PC LG Subscribe</title>
+<meta name="claude:search" content="Bộ quiz training sản phẩm LG cho nhân viên PC bán hàng qua LG Subscribe. Mỗi dòng sản phẩm có trang tính năng nổi bật dạng glossary, rồi câu hỏi trắc nghiệm, kéo thả và tình huống tư vấn, kèm phần bảo hiểm MIC. Giống ứng dụng ôn tập và flashcard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#16213a;--mute:#5a6785;--line:#d6dcea;--acc:#1f4fd8;--accbg:#e4ebff;--ok:#157347;--okbg:#e2f3ea;--no:#b3261e;--nobg:#fce9e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1526;--card:#18203a;--ink:#e8edfa;--mute:#9aa7c7;--line:#2b3658;--acc:#8fb0ff;--accbg:#1f2a52;--ok:#6fd49a;--okbg:#17352a;--no:#ff8f86;--nobg:#3d201e}}
+:root[data-theme="dark"]{--bg:#0f1526;--card:#18203a;--ink:#e8edfa;--mute:#9aa7c7;--line:#2b3658;--acc:#8fb0ff;--accbg:#1f2a52;--ok:#6fd49a;--okbg:#17352a;--no:#ff8f86;--nobg:#3d201e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.25;margin:8px 0 18px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cat:hover{border-color:var(--acc)}
+.cat b{display:block;font-size:1.05rem}.cat span{color:var(--mute);font-size:.88rem}
+.cat i{float:right;font-style:normal;font-size:.8rem;color:var(--ok)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 18px;overflow:hidden}
+.bar div{height:100%;background:var(--acc);transition:width .25s}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.9rem}
+.link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:4px 0}
+.q{font-size:1.2rem;font-weight:600;line-height:1.4;margin:0 0 16px}.tag{display:inline-block;background:var(--accbg);color:var(--acc);font-size:.8rem;font-weight:600;border-radius:6px;padding:2px 8px;margin:0 0 8px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 9px;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .l{font-weight:700;color:var(--acc);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default}
+.exp{border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.exp.ok{background:var(--okbg)}.exp.no{background:var(--nobg)}
+.exp strong{display:block;margin-bottom:2px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+@media(prefers-color-scheme:dark){.btn{color:#0b1430}}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.score{font-size:3rem;font-weight:700;color:var(--acc);margin:6px 0}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+.rev p{margin:2px 0}.rev .m{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;resize:vertical}textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.hint{color:var(--mute);font-size:.92rem}.ans{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:12px 0;font-size:.95rem}.ck{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}.ck input{width:18px;height:18px}.btn{margin-top:12px}.ol{list-style:none;padding:0;margin:0 0 12px}.st{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}.st.ok{border-color:var(--ok);background:var(--okbg)}.st.no{border-color:var(--no);background:var(--nobg)}.n{font-weight:700;color:var(--acc);min-width:1.4em}.stx{flex:1;font-size:.95rem}.mv{display:flex;flex-direction:column;gap:4px}.mb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;padding:2px 10px;font:inherit}.ans ol{padding-left:20px}.rt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:.92rem;overflow-x:auto}.rt h3{margin:0 0 8px;font-size:1rem}.rt table{border-collapse:collapse;width:100%;min-width:420px}.rt th,.rt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.rt th{background:var(--accbg);color:var(--acc)}.rt .big{font-size:1.7rem;font-weight:700;letter-spacing:.3em;color:var(--acc);text-align:center;margin:4px 0 10px}.rt ul{margin:8px 0 0;padding-left:20px}.rt .m{color:var(--mute);margin:8px 0 0}.big2{font-size:2.4rem;font-weight:700;letter-spacing:.25em;color:var(--acc);text-align:center;margin:6px 0 14px}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:0 0 14px}.sc{text-align:center}.ltr{font-size:1.9rem;font-weight:700;color:var(--acc)}.slot{min-height:68px;border:2px dashed var(--line);border-radius:10px;padding:8px;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--mute);cursor:pointer}.slot.full{border-style:solid;border-color:var(--acc);color:var(--ink);background:var(--accbg)}.slot.ok{border:2px solid var(--ok);background:var(--okbg);color:var(--ink)}.slot.no{border:2px solid var(--no);background:var(--nobg);color:var(--ink)}.slot small{margin-top:4px;color:var(--mute)}.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.chip{background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:grab}.chip.sel{border-color:var(--acc);background:var(--accbg)}.cat{padding:16px 18px;border-left:5px solid var(--acc)}.cat b{font-size:1.1rem}.cat span{display:block;margin-top:2px}.gl{margin:0}.gi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;margin:0 0 10px}.gi dt{font-weight:700;color:var(--acc)}.gi dd{margin:2px 0 0;font-size:.95rem}.fc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}.fc h2{margin:0 0 4px;font-size:1.2rem}label.f{display:block;font-weight:600;margin:12px 0}label.f input{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:4px;font-weight:400}label.f input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.err{color:var(--no);margin:6px 0;min-height:1.2em}.who{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--mute);margin:0 0 6px}.who b{color:var(--ink)}.tw{overflow-x:auto}.tb{border-collapse:collapse;font-size:.85rem;min-width:640px;width:100%}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.tb th{background:var(--accbg);color:var(--acc)}select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// MCQ: [câu hỏi, [3 đáp án], đúng(0-2), giải thích]. Tình huống: [câu hỏi, regex model, model, dòng, lý do, phương án thay thế]
+const D=[
+{n:"Điều hòa",d:"Tư vấn theo nhu cầu: êm dịu, tiết kiệm điện, không khí sạch",q:[
+["Khách có phòng ngủ 15 m², người ngủ nhạy cảm với gió lạnh và hay quên tắt máy khi ra ngoài. Cặp tính năng nào giải quyết được cả hai?",["AI Air/Soft Air kết hợp cảm biến phát hiện người (dòng IPC)","Làm lạnh nhanh kết hợp Volt Care","Ionizer++ kết hợp Đóng băng làm sạch"],0,"AI Air làm dịu gió, cảm biến người tự chuyển tiết kiệm hoặc tắt máy khi vắng. Lưu ý IDC có AI Air nhưng không có cảm biến người, nên chỉ IPC đáp ứng đủ cả hai nhu cầu."],
+["Khách so IDC12M2 với IFC12M1 vì giá chênh vài triệu. Điểm khác biệt đáng nhấn mạnh nhất với người quan tâm tiết kiệm điện lâu dài là gì?",["IDC dùng Dual Inverter (bảo hành máy nén 10 năm), có Wi-Fi/ThinQ để kiểm soát điện; IFC là Inverter thường, bảo hành máy nén 5 năm, không Wi-Fi","Hai máy giống nhau, chỉ khác màu","IFC là đời mới hơn nên tiết kiệm hơn"],0,"Dual Inverter vận hành ở dải tần rộng, làm lạnh nhanh và tiết kiệm hơn, kèm bảo hành máy nén 10 năm. Khách chọn IFC sẽ mất Wi-Fi và kiểm soát năng lượng, đổi lại giá thấp hơn."],
+["Khách bật máy cả ngày, hay quên đóng cửa sổ, khu nhà điện hay sụt áp. Combo nào nên nhấn mạnh?",["Phát hiện cửa sổ mở + Kiểm soát năng lượng chủ động + Volt Care","Làm lạnh nhanh + đảo gió 4 hướng","PM2.5 + Ionizer++"],0,"Ba tính năng cùng chống lãng phí: cửa sổ mở tự chuyển tiết kiệm, chọn mức điện năng 100/80/60/40%, và Volt Care giúp máy chạy liên tục ở 160V–275V mà không cần ổn áp."],
+["Khách có người dị ứng và hỏi: 'Tự làm sạch+ khác gì chế độ sấy thông thường và Đóng băng làm sạch?'. Câu trả lời nào đúng?",["Tự làm sạch+ tự tính thời gian sấy 10–20 phút theo điều kiện sử dụng; Đóng băng làm sạch rửa dàn lạnh bằng nước đá tan rồi sấy khô, bật qua ThinQ","Cả hai đều sấy cố định 30 phút","Đóng băng làm sạch dùng hóa chất tẩy dàn lạnh"],0,"Chế độ cũ sấy cố định 30 phút. Tự làm sạch+ linh hoạt 10–20 phút, còn Đóng băng làm sạch cuốn trôi bụi bẩn bằng nước băng tan, giúp hạn chế mùi ẩm mốc."],
+["Phòng 20 m² hướng tây, nắng chiều, 3 người, khách muốn mát nhanh nhưng không bị lạnh buốt. Cách tư vấn nào hợp lý nhất?",["Cân nhắc 18.000 BTU (2HP) vì nắng chiều làm tăng tải nhiệt, kết hợp AI Air để gió dịu","Chọn 9.000 BTU cho rẻ","Chọn 24.000 BTU để mát nhanh nhất"],0,"Theo kinh nghiệm thông thường, phòng 15–20 m² thường 1.5HP, nhưng nắng tây và đông người thì nên cân nhắc 2HP. 9.000 BTU thiếu công suất, 24.000 BTU thừa và tốn điện. Hãy hỏi thêm khách trước khi chốt."],
+["Tình huống: Khách có phòng ngủ khoảng 15–18 m², ngân sách khoảng 12–13 triệu, muốn máy Inverter có AI Air (gió êm dịu) và điều khiển qua Wi-Fi. Hãy tư vấn cho khách.","IDC12M2","Model: IDC12M2 (12,39 triệu).","Dòng: Điều hòa Inverter 1 chiều sang trọng (IDC), công suất 12.000 BTU (1.5HP).","Lý do: Đủ cho phòng 15–18 m²; có AI Air/Soft Air nên gió êm dịu; Wi-Fi ThinQ điều khiển từ xa; Ionizer++ và lọc PM2.5; Dual Inverter bảo hành máy nén 10 năm; đúng ngân sách.","Thuyết phục/thay thế: IDC09M2 (10,80 triệu) rẻ hơn nhưng 9.000 BTU hơi nhỏ. IDH12M1 (16,31 triệu) chỉ đáng nếu khách cần sưởi. IDC18M2 quá lớn gây tốn điện. (Giá: Q4 Promotion)"],
+["Tình huống: Khách ở miền Bắc, phòng khách 25–30 m², cần cả làm mát và sưởi, ngân sách tối đa khoảng 27 triệu. Hãy tư vấn cho khách.","IDH18M1","Model: IDH18M1 (26,45 triệu).","Dòng: Điều hòa Inverter 2 chiều sang trọng (IDH), 18.000 BTU (khoảng 2HP).","Lý do: Là dòng 2 chiều duy nhất có sưởi, có AI Air; công suất 2HP hợp phòng 25–30 m²; một máy thay cả máy sưởi nên tiết kiệm chi phí và không gian; nằm trong ngân sách.","Thuyết phục/thay thế: Nếu khách chỉ cần làm lạnh, IDC18M2 (20,55 triệu) rẻ hơn khoảng 5,9 triệu. IDH24M1 (34,73 triệu) vượt ngân sách, IDH12M1 hơi nhỏ cho phòng khách. (Giá: Q4 Promotion)"]]},
+{n:"TV",d:"Chọn TV theo nhu cầu: phim, game, phòng sáng, thẩm mỹ",q:[
+["Khách chơi PS5 ở 4K 120Hz và muốn dùng chung một cổng với soundbar. Đặc điểm nào cần xác nhận trên TV OLED 2026?",["Cổng HDMI hỗ trợ 4K 120Hz, VRR và eARC (cả 4 cổng trên C6/G6/B6)","Số cổng USB","Chuẩn Wi-Fi"],0,"Console cần HDMI 4K120 và VRR, soundbar cần eARC. Các OLED 2026 trong tài liệu có 4 cổng hỗ trợ 4K 120Hz, eARC, VRR, ALLM."],
+["Khách gamer kiêm xem phim, so OLED C6 55 inch với B6 55 inch. Điểm khác biệt nào đúng?",["C6 hỗ trợ tới 165Hz, chip α11, loa 40W 2.2ch; B6 tới 144Hz, chip α8, loa 20W 2.1ch","C6 và B6 giống hệt nhau, chỉ khác giá","B6 hỗ trợ 165Hz, C6 chỉ 120Hz"],0,"C6 hơn B6 về tần số quét, bộ xử lý AI và loa. B6 vẫn là OLED đen sâu, G-Sync/FreeSync, phù hợp khách muốn tiết kiệm."],
+["Khách muốn TV 75 inch xem thể thao ban ngày và hay chơi game nhẹ. Gợi ý nào hợp lý?",["QNED86 hoặc QNED90: Mini LED, chip α8, VRR 144Hz, Motion Booster 288Hz","QNED80 vì là đời mới nhất, VRR 144Hz","QNED70 vì rẻ nhất, vẫn VRR 144Hz"],0,"QNED86/90 mạnh hơn về xử lý chuyển động và game. QNED80 và QNED70 chỉ VRR 60Hz, nên không phù hợp nếu khách quan tâm thể thao tốc độ cao hoặc chơi game."],
+["Khách phân vân Mini RGB MRGB86 và OLED C6 cùng 65 inch. Cách tư vấn nào đúng?",["MRGB86 mạnh về độ sáng và màu rực rỡ ở phòng sáng; OLED mạnh về màu đen tuyệt đối khi xem phim tối","OLED luôn sáng hơn Mini RGB ở mọi điều kiện","Hai loại giống nhau, chỉ khác tên"],0,"Hãy hỏi khách xem TV ở môi trường nào: phòng sáng ban ngày nghiêng về Mini/Micro RGB, xem phim ban đêm nghiêng về OLED."],
+["Khách lo TV thông minh nhanh lỗi thời và lo dữ liệu cá nhân. Điểm bán nào chính xác?",["webOS 26: 4 phiên bản nâng cấp trong 5 năm (Re:New) và bảo mật LG Shield","TV không cần nâng cấp phần mềm","Chỉ nâng cấp nếu mua thêm hộp rời"],0,"Chương trình Re:New cam kết 4 bản nâng cấp trong 5 năm, LG Shield bảo vệ dữ liệu bằng mã hóa nhiều lớp."],
+["Tình huống: Khách chọn TV OLED 65 inch cho phòng khách nhiều cửa kính, xem phim và thể thao, muốn treo sát tường, ngân sách khoảng 55 triệu. Hãy tư vấn cho khách.","G6","Model: OLED65G6PSA (55,86 triệu).","Dòng: LG OLED evo G6 (OLED treo tường hoàn hảo).","Lý do: Thiết kế treo sát vách; Hyper Radiant RGB sáng hơn và chống phản chiếu nên hợp phòng nhiều cửa kính; màu đen tuyệt đối khi xem phim; đúng ngân sách.","Thuyết phục/thay thế: OLED65C6PSA (42,68 triệu) rẻ hơn khoảng 13,2 triệu nhưng bản 65 inch không có Hyper Radiant RGB. 65MRGB86BSA (35,56 triệu) là LCD sáng, hợp phòng sáng nhưng không có đen tuyệt đối. (Giá: Q4 Promotion)"],
+["Tình huống: Hai bạn trẻ muốn TV 55 inch cho phòng chơi game và xem phim, ngân sách khoảng 25 triệu, ưu tiên màu đen sâu của OLED. Hãy tư vấn cho khách.","B6","Model: OLED55B6PSA (24,53 triệu).","Dòng: LG OLED B6.","Lý do: OLED đen tuyệt đối, 144Hz, G-Sync và FreeSync Premium, Dolby Vision/Atmos; đúng ngân sách.","Thuyết phục/thay thế: Thêm khoảng 7 triệu lên OLED55C6PSA (31,56 triệu) để có 165Hz, chip α11, loa mạnh hơn. 55QNED86BSA (17,38 triệu) rẻ hơn nhưng là Mini LED, không có độ tương phản OLED. G6 55 inch vượt ngân sách. (Giá: Q4 Promotion)"]]},
+{n:"Tủ lạnh",d:"Giữ tươi, dung tích, tiết kiệm điện, tiện ích",q:[
+["Khách đi chợ một lần mỗi tuần, hay trữ thịt cá, muốn nấu ngay mà không rã đông và rau không héo cuối tuần. Combo nào phù hợp nhất?",["Fresh Converter+ (-3°C, 0°C, 3°C) kết hợp Linear Cooling (±0.5°C, tươi tới 7 ngày)","Làm đá tự động kết hợp UVnano","Cleaning Time kết hợp ThinQ"],0,"Fresh Converter+ giúp nấu ngay không cần rã đông, Linear Cooling giữ độ tươi rau củ tới 7 ngày nhờ nhiệt ổn định."],
+["Khách phân vân giữa LFD58BLMAI, LFD58BLMA và LFB58BLMA. Nhận định nào đúng?",["InstaView chỉ có ở LFD58BLMAI; LFB58BLMA không có lấy nước ngoài","Cả ba giống nhau hoàn toàn","LFB58BLMA có InstaView và lấy nước ngoài"],0,"Ba model chung dòng nhưng khác tiện ích: LFD58BLMAI có InstaView và lấy nước ngoài, LFD58BLMA có lấy nước ngoài, LFB58BLMA không có cả hai."],
+["Gia đình 2–3 người, bếp hẹp, muốn tủ bền và tiết kiệm điện lâu dài. Hướng tư vấn nào hợp lý?",["Tủ ngăn đá trên/dưới gọn (như LTB26, LBB33) có Smart Inverter, bảo hành máy nén 10 năm","Side-by-Side 635L vì dung tích lớn nhất","Tủ 1 cửa LOB16BGM vì nhỏ nhất, dùng máy nén Recipro"],0,"Dòng ngăn đá trên/dưới gọn mà vẫn có Linear Cooling và máy nén Inverter bền. Side-by-Side rộng 913 mm, quá lớn cho bếp hẹp; LOB16BGM không phải máy nén Inverter."],
+["Khách hay tổ chức tiệc, cần nhiều đá và nước mát nhưng ghét mở cửa liên tục. Nên gợi ý nhóm nào?",["Side-by-Side hoặc French Door có lấy nước và đá ngoài (Side-by-Side có UVnano diệt khuẩn vòi)","Ngăn đá dưới LBB33BLM","Tủ 1 cửa LOB16BGM"],0,"Lấy nước và đá ngoài vừa tiện vừa tiết kiệm điện vì không phải mở cửa. LBB33BLM không có lấy nước ngoài; tủ 1 cửa không phù hợp nhu cầu tiệc."],
+["Khách hỏi: 'InstaView có giúp tiết kiệm điện không?'. Cách trả lời nào trung thực nhất?",["Có, vì gõ 2 lần để nhìn bên trong giúp giảm thất thoát khí lạnh tới 41%; mức tiết kiệm thực tế tùy thói quen và số thành viên trong nhà","Tủ tiết kiệm đúng 41% điện","Không ảnh hưởng đến điện năng"],0,"41% là mức giảm thất thoát khí lạnh khi quan sát thay vì mở cửa, không phải mức điện tiết kiệm của cả tủ. Đừng hứa quá mức khi tư vấn."],
+["Tình huống: Khách có ngân sách 20–25 triệu, muốn tủ lạnh 4 cánh, thiết kế âm tủ liền kệ bếp. Hãy tư vấn cho khách.","F56BGA","Model: F56BGA (20,55 triệu).","Dòng: Tủ lạnh French Door 4 cánh (bản lề âm tủ).","Lý do: Đúng 4 cánh và âm tủ, có Linear Cooling, Door Cooling, Hygiene Fresh+ và Smart Inverter; nằm trong ngân sách.","Thuyết phục/thay thế: Thêm khoảng 4,6 triệu lên F58BGA (25,15 triệu) để có Fresh Converter+ và ngăn kín cho thịt cá. F53EGR (54,37 triệu) có InstaView và đá tròn nhưng cao hơn nhiều. LSI63BLMA là Side-by-Side, không phải 4 cánh. (Giá: Q4 Promotion)"],
+["Tình huống: Gia đình 4 người, muốn tủ French Door có InstaView để đỡ mở cửa, ngân sách khoảng 31–32 triệu. Hãy tư vấn cho khách.","LFD58BLMAI","Model: LFD58BLMAI (31,28 triệu).","Dòng: Tủ lạnh French Door 4 cánh có InstaView.","Lý do: InstaView giúp quan sát không cần mở cửa, giảm thất thoát khí lạnh; có lấy nước ngoài, Fresh Converter+, Linear Cooling, Door Cooling+; đúng ngân sách.","Thuyết phục/thay thế: Thêm khoảng 5,5 triệu lên LFD61BLGAI (36,75 triệu) có Fresh Tray, mặt gương, dung tích lớn hơn. LFB58BLMA (22,47 triệu) rẻ hơn khoảng 8,8 triệu nhưng không có InstaView và lấy nước ngoài. (Giá: Q4 Promotion)"]]},
+{n:"Máy giặt, sấy",d:"Giặt sạch, nhanh, an toàn cho vải, tiết kiệm công sức",q:[
+["Khách ở chung cư không có chỗ phơi, hay giặt chăn mền, phân vân F2515SN (chỉ giặt) và F2515RN (giặt sấy). Tư vấn nào đúng?",["Chọn giặt sấy RN (15 kg giặt, 8 kg sấy), lưu ý sấy ít hơn giặt nên chăn dày nên sấy theo từng phần hoặc bổ sung máy sấy riêng","Chọn SN vì sấy được 15 kg","Chọn RN vì sấy được 15 kg"],0,"Khối lượng sấy luôn nhỏ hơn khối lượng giặt (15/8 kg). Nói rõ giới hạn này giúp khách khỏi hụt hẫng."],
+["Nhà có người dị ứng. Cách tư vấn kết hợp giặt và sấy nào chính xác?",["Giặt hơi nước Steam+ với chu trình Chăm sóc dị ứng (Intertek) và máy sấy bơm nhiệt 60–65°C diệt 99.9% mạt bụi","Chỉ cần giặt nước lạnh","Vắt thật mạnh là đủ"],0,"Steam+ giảm tác nhân gây dị ứng khi giặt, máy sấy bơm nhiệt Allergy Care duy trì 60–65°C để diệt mạt bụi."],
+["Gia đình có người lớn tuổi hay đau lưng, giặt nhiều chăn, muốn tự phân bổ nước giặt. Nhận định nào đúng?",["Lồng đứng cao cấp (TX2725AT9G, T2522AX7G) có kiểu dáng dễ lấy đồ và phân bổ nước tự động (tối đa 15 lần giặt)","Lồng ngang 17 kg luôn là lựa chọn tốt nhất","Lồng đứng nào cũng có phân bổ nước tự động"],0,"Phân bổ nước chỉ có ở một số model lồng đứng (TX2725AT9G, T2522AX7G). Lồng ngang phải cúi lấy đồ, không hợp người đau lưng."],
+["Khách so FX1412D5G và FX1412R3KA. Điểm khác biệt nào đúng?",["R3KA có AI Wash 2.0, TurboWash360, màn LCD, tự phân bổ nước giặt; D5G dùng AI Wash 1.0, màn LED, không tự phân bổ","D5G có nhiều tính năng hơn","Hai máy giống nhau"],0,"R3KA đắt hơn nhưng thông minh và tiện hơn; D5G phù hợp khách ngân sách thấp."],
+["Khách lo máy sấy làm hỏng quần áo và tốn điện. Cách trả lời nào đúng?",["Sấy bơm nhiệt Dual Inverter dùng khí nóng khoảng 60–65°C, AI Dry nhận diện độ ẩm và tự vệ sinh dàn ngưng","Sấy ở trên 100°C cho nhanh","Phải xả nước ngưng thủ công mỗi lần"],0,"Nhiệt độ vừa phải bảo vệ vải, AI Dry sấy theo độ ẩm, dàn ngưng tự làm sạch nên đỡ bảo dưỡng."],
+["Tình huống: Gia đình 4 người ở chung cư, không có chỗ phơi, muốn máy giặt sấy một chu trình, có tự phân bổ nước giặt, ngân sách không quá 20 triệu. Hãy tư vấn cho khách.","FX1412R3KA","Model: FX1412R3KA (19,99 triệu).","Dòng: Máy giặt sấy lồng ngang (giặt 12 kg, sấy 7 kg).","Lý do: Giặt sấy một chu trình nên không lo phơi; tự phân bổ nước giặt; AI Wash 2.0, TurboWash360, màn LCD, giặt hơi nước; trong ngân sách.","Thuyết phục/thay thế: FX1412D5G (16,99 triệu) rẻ hơn 3 triệu nhưng không tự phân bổ, màn LED. Thêm khoảng 2,5 triệu lên F2515RNTG (22,49 triệu) để có 15/8 kg. F2515SNTG chỉ giặt, không sấy. (Giá: Q4 Promotion)"],
+["Tình huống: Gia đình 5 người có ông bà đau lưng, giặt nhiều chăn mền, muốn lồng đứng 25 kg có tự phân bổ nước giặt, ngân sách khoảng 20 triệu. Hãy tư vấn cho khách.","TX2725AT9G","Model: TX2725AT9G (20,49 triệu).","Dòng: Máy giặt lồng đứng cao cấp 25 kg.","Lý do: 25 kg cho chăn mền lớn; lồng full thép bền, hạn chế vi khuẩn; phân bổ nước giặt tự động; màn LCD, giặt hơi nước; kiểu dáng dễ lấy đồ cho người đau lưng.","Thuyết phục/thay thế: T2725SX5G (18,49 triệu) vẫn 25 kg nhưng không có phân bổ nước, rẻ hơn 2 triệu. T2522AX7G (16,49 triệu) 22 kg vẫn có phân bổ nước, rẻ hơn 4 triệu. (Giá: Q4 Promotion)"]]},
+{n:"Hút ẩm, lọc khí",d:"Nhà ẩm, nồm, bụi mịn, thú cưng, trẻ nhỏ",q:[
+["Khách nhà 70 m² vừa bị nồm vừa nuôi mèo, hỏi mua một máy là đủ chưa. Trả lời nào đúng?",["Cần hai nhu cầu khác nhau: máy hút ẩm cho nồm, máy lọc không khí (Alpha Pet) cho mùi và lông; máy này không thay thế máy kia","Máy lọc không khí hút ẩm được","Máy hút ẩm lọc được mùi thú cưng"],0,"Hút ẩm giải quyết độ ẩm, lọc khí giải quyết bụi mịn, mùi, lông. Có thể tư vấn combo."],
+["Nhà khoảng 90 m² bị nồm nặng. Nên chọn DD20GMWE1 hay DD23GMWE1?",["DD23GMWE1 (40 L/ngày, khoảng 99 m²); DD20 chỉ phù hợp khoảng 86 m²","DD20GMWE1 vì rẻ hơn","Hai máy phù hợp như nhau"],0,"Chọn máy theo diện tích. Nhà dưới 86 m² thì DD20 tiết kiệm hơn khoảng 3 triệu."],
+["Khách hỏi Allergy Care của máy lọc không khí LG khác gì lọc thông thường?",["Kết hợp Plasma Ionizer và UVNano để loại 99.9% vi khuẩn, vi rút, chất gây dị ứng, mùi và nấm mốc","Chỉ lọc bụi thô","Chỉ làm mát không khí"],0,"Bộ 3 lớp lọc (thô, HEPA 13, xúc tác quang) lo bụi, còn Allergy Care xử lý vi khuẩn, vi rút và tác nhân dị ứng."],
+["Khách muốn dùng máy hút ẩm để sấy đồ trong tủ quần áo và giày. Điểm bán đúng là gì?",["Có chế độ sấy đồ, kèm vòi chữ T cho tủ quần áo và vòi chữ Y cho giày","Máy không có phụ kiện sấy","Chỉ sấy được đồ giặt tay"],0,"Máy hút ẩm LG còn có chế độ Sấy tủ quần áo/giày/đồ giặt, giúp tận dụng thêm công năng."],
+["Khách hỏi: 'Máy hút ẩm bảo hành 10 năm cho cả máy đúng không?'. Trả lời nào đúng?",["Chỉ máy nén Dual Inverter bảo hành 10 năm, thân máy 1 năm; bộ lọc HEPA bán rời","Toàn bộ máy 10 năm","Toàn bộ máy 5 năm"],0,"Nói rõ phạm vi bảo hành giúp tránh tranh cãi sau bán hàng."],
+["Tình huống: Khách ở nhà khoảng 95 m², nồm nặng, hay phơi đồ trong nhà, ngân sách khoảng 17 triệu. Hãy tư vấn cho khách.","DD23","Model: DD23GMWE1 (16,99 triệu, giá Snapcard tháng 12.2025).","Dòng: Máy hút ẩm LG Dual Inverter 40 lít/ngày.","Lý do: Phù hợp khoảng 99 m²; hút ẩm mạnh, êm, tiết kiệm điện; có chế độ sấy đồ, UV nano, ThinQ; bảo hành máy nén 10 năm.","Thuyết phục/thay thế: Nếu nhà không quá 86 m² thì DD20GMWE1 (13,99 triệu) rẻ hơn 3 triệu. Máy lọc không khí không giải quyết được nồm."],
+["Tình huống: Nhà có em bé và một con mèo, phòng khách khoảng 40 m², khách lo bụi, mùi, lông, ngân sách khoảng 22–23 triệu. Hãy tư vấn cho khách.","AS10GDBY0|Alpha Pet.{0,12}2 t","Model: AS10GDBY0 (Puricare 360 Alpha Pet 2 tầng, 22,67 triệu).","Dòng: Máy lọc không khí LG Puricare 360 Alpha Pet.","Lý do: Pet Care loại thêm 94% mùi thú cưng, 30% lông; Allergy Care; Baby Care (chế độ Single lọc tầng dưới nơi bé chơi); đúng ngân sách.","Thuyết phục/thay thế: AS65GDBY0 (1 tầng, 17,36 triệu) rẻ hơn khoảng 5,3 triệu, đủ diện tích nhưng không có Baby Care. (Giá: Q4 Promotion)"]]},
+{n:"Rửa chén, lò vi sóng, Styler",d:"Bếp tiện nghi và chăm sóc quần áo",q:[
+["Khách muốn máy rửa chén khử trùng đồ ăn dặm và chén khô, không bám nước. Nên chọn nhóm nào?",["Model có TrueSteam (LDT14BGA3, LDT14BLA4, LDT14SVA4): hơi nước 100°C và sấy ngưng tụ tự mở cửa","LDN14BLA5 vì không có TrueSteam nên êm hơn","Bất kỳ model nào, tính năng như nhau"],0,"TrueSteam loại 99,999% vi khuẩn bằng hơi nước 100°C. LDN14BLA5 không có TrueSteam và Smart Rack+."],
+["Khách so MS2535GIK và MS2032GIK. Điểm khác biệt nào đúng?",["MS2535GIK là Smart Inverter 1.000W (300–1000W), 25 L, bàn xoay 6 bánh xe; MS2032GIK là Non-Inverter 700W, 20 L, 3 bánh xe","Hai lò giống nhau, chỉ khác màu","MS2032GIK mạnh hơn nhờ Inverter"],0,"Mã 35 là Inverter, mã 32 là không Inverter. Inverter giúp nóng nhanh và đều hơn."],
+["Khách hỏi: 'Có Styler rồi thì bỏ máy giặt được không?'. Trả lời nào đúng?",["Không: Styler làm mới, khử mùi, giảm nhăn bằng hơi nước, hợp đồ vest hoặc đồ không cần giặt thường xuyên; không thay thế máy giặt","Có, Styler giặt sạch mọi vết bẩn","Có, Styler thay cả máy sấy và máy giặt"],0,"Hiểu đúng vai trò giúp khách mua đúng nhu cầu và không thất vọng."],
+["Khách đang có Styler đời 2023 và hỏi đời mới có gì khác?",["Có hệ thống AutoFresh hút ẩm, màn LCD cảm ứng, bàn là hơi nước (ở SC5GMR/SC5MBR), móc treo xoắn 350 lần/phút thay vì 200","Không khác biệt","Chỉ đổi màu"],0,"Đây là các điểm nâng cấp để thuyết phục khách đang dùng đời cũ."],
+["Khách muốn bếp đồng bộ màu be. Cách tư vấn nào đúng?",["Dùng Objet Collection: phối tủ lạnh, rửa chén, lò vi sóng cùng gam màu (ví dụ GR-X257BG, LDT14BGA3, MS2535GIK)","Objet chỉ dành cho TV","Không có sản phẩm bếp đồng bộ màu"],0,"Objet Collection là điểm bán để khách mua nhiều món cho một căn bếp liền mạch."],
+["Tình huống: Căn hộ 4 người, bếp tông trắng/be, khách cần máy rửa chén khử trùng được đồ ăn dặm cho bé, ngân sách khoảng 20–21 triệu. Hãy tư vấn cho khách.","LDT14BGA3","Model: LDT14BGA3 (20,63 triệu).","Dòng: Máy rửa chén LG khoảng 14 bộ, Objet Collection.","Lý do: Màu hợp bếp sáng; TrueSteam khử trùng bằng hơi nước 100°C; QuadWash; sấy ngưng tụ tự mở cửa; đúng ngân sách.","Thuyết phục/thay thế: LDT14SVA4 (bạc, 16,99 triệu) rẻ hơn khoảng 3,6 triệu vẫn có TrueSteam. LDN14BLA5 (15,99 triệu) rẻ nhất nhưng không có TrueSteam. (Giá: Q4 Promotion)"],
+["Tình huống: Vợ chồng đi làm văn phòng, ngại giặt khô, phòng thay đồ tông be, muốn Styler có màn cảm ứng và bàn là hơi nước, ngân sách khoảng 50 triệu. Hãy tư vấn cho khách.","SC5MBR80","Model: SC5MBR80S (49,99 triệu; tài liệu đào tạo ghi mã SC5MBR80H, cần xác nhận).","Dòng: LG Styler chăm sóc quần áo, màu be nhám.","Lý do: Làm mới, khử mùi, giảm nhăn bằng hơi nước tại nhà; màn LCD cảm ứng, bàn là hơi nước, AutoFresh hút ẩm; màu hợp phòng thay đồ.","Thuyết phục/thay thế: SC5GMR80S (gương đen, 54,99 triệu) đắt hơn 5 triệu. Máy sấy và lò vi sóng không làm mới đồ vest như Styler. (Giá: Q4 Promotion)"]]}
+];
+const isM=q=>Array.isArray(q[1]);
+// ===== Tách nhóm theo tài liệu và bổ sung câu hỏi =====
+const X=D.pop();
+X.q[0][3]=X.q[0][3].replace("99,999%","99,99%");
+D[0].d="Nguồn: Cẩm nang Điều hòa 2026";
+D[1].n="Tivi";D[1].d="Nguồn: Cẩm nang Tivi 2026 (gồm soundbar)";
+D[2].d="Nguồn: Cẩm nang Tủ lạnh 2026";
+D[3].n="Máy giặt, sấy & Styler";D[3].d="Nguồn: Snapcard và Cẩm nang giặt sấy thương mại (file ảnh)";
+D[4].n="Máy lọc khí & hút ẩm";D[4].d="Nguồn: Cẩm nang Máy lọc khí, Hút ẩm";
+D[3].q.push(X.q[2],X.q[3],X.q[6]);
+D[0].q.push(
+["Khách hỏi: 'AI Air có chạy theo giờ cố định, ví dụ thổi thẳng 10 phút rồi chuyển gió dịu không?'. Trả lời nào đúng?",["Không: máy tự chuyển các bước dựa trên cảm biến nhiệt độ và điều kiện phòng, không có thời gian cố định; IPC bám theo người, IDC ghi nhớ hướng gió đã cài (ví dụ về phía sofa)","Có, mỗi bước cố định 10 phút","Chỉ chạy theo giờ khi dùng app ThinQ"],0,"Đây là điểm dễ nói sai. Cẩm nang nêu rõ các bước chuyển tự động, không có thời gian cố định. IPC có cảm biến phát hiện người (quét hơn 5 m), IDC không có nên phụ thuộc vị trí đặt máy và hướng gió."],
+["Khách muốn ngủ suốt đêm không bị nóng hay lạnh quá. Mô tả nào đúng về chế độ Giấc ngủ+?",["Tự điều chỉnh nhiệt độ theo thói quen dùng máy, cài tới 12 giờ, chỉ ở chế độ làm mát, bị tắt khi bật Tiết kiệm năng lượng, Làm lạnh nhanh hoặc Chăm sóc thông minh","Tăng đều nhiệt độ theo giờ trong 7 giờ cố định","Chỉ có trên máy 2 chiều IDH"],0,"Giấc ngủ+ học thói quen người dùng (nếu chưa đủ dữ liệu thì chạy như chế độ ngủ thường), nhiệt độ ban đầu 22–28°C, cài qua ThinQ. Chế độ cũ chỉ tăng đều tới 7 giờ."],
+["Khách hỏi về dịch vụ sau bán hàng của LG. Câu trả lời nào đúng với thông tin trong cẩm nang?",["Phản hồi trong 2 giờ, sửa chữa nhanh trong 1 ngày (với linh kiện có sẵn), bảo dưỡng miễn phí hằng năm (vệ sinh máy, nạp ga theo chương trình), hotline 1800 1503","Cam kết sửa trong 1 giờ không điều kiện","Bảo dưỡng luôn tính phí"],0,"Cẩm nang có ghi chú điều kiện: linh kiện có sẵn, nội dung chương trình bảo dưỡng có thể thay đổi theo từng năm. Nói rõ điều kiện để tránh khách kỳ vọng sai."]
+);
+D[1].q.push(
+["Khách phân vân OLED G6 65 inch và C6 65 inch về thiết kế. Điểm khác nào đúng?",["G6 là TV Gallery mỏng khoảng 24,3 mm treo tường sát; C6 dày khoảng 45,1 mm","C6 mỏng hơn G6","Hai model dày bằng nhau"],0,"G6 phù hợp khách muốn treo sát tường như tranh. Ngoài ra bản 65 inch của G6 có Hyper Radiant RGB còn C6 65 inch thì không."],
+["Khách mua OLED G6 65 inch và muốn soundbar đồng bộ theo bảng ghép của LG. Gợi ý nào hợp lý?",["SG10TY: 3.1ch, 420W, có Dolby Atmos, HDMI eARC, WOWCAST","S40T: 2.1ch, không Dolby Atmos","S20A: 2.0ch, loa all-in-one nhỏ gọn"],0,"Bảng ghép của LG đề xuất SG10TY cho G6 65 inch. Nhờ WOW Synergy, soundbar kết nối không dây với TV và hiển thị trên giao diện webOS."],
+["Khách hỏi Zero Connect Box của OLED W6 dùng để làm gì?",["Truyền hình ảnh và âm thanh 4K 165Hz không dây từ hộp kết nối đến TV, hộp nhỏ gọn hơn bản trước 35%","Chỉ truyền âm thanh sang loa","Chỉ để sạc remote"],0,"Nhờ hộp này W6 chỉ dày 9.9 mm và không cần kéo nhiều dây đến TV, hỗ trợ cả G-Sync và FreeSync Premium với độ trễ thấp."]
+);
+D[2].q.push(
+["Khách hỏi Door Cooling+ khác gì làm lạnh thông thường. Câu trả lời nào đúng?",["Làm lạnh từ phía cửa, khí lạnh tỏa đều hơn và nhanh hơn (cẩm nang nêu nhanh hơn 49 phút so với hệ thống thông thường), kể cả thực phẩm ở cửa tủ","Chỉ làm lạnh ngăn đá","Chỉ dùng để làm đá"],0,"Door Cooling+ giúp thực phẩm và đồ uống ở các ngăn cửa mát nhanh hơn, hợp gia đình hay để nhiều đồ ở cửa tủ."],
+["Khách chọn tủ ngăn đá trên. Fresh 0 Zone khác Fresh Converter+ thế nào?",["Fresh 0 Zone là ngăn 0°C trên tủ ngăn đá trên để giữ thịt cá không đông (LTB26 có, LTB21 không); Fresh Converter+ là ngăn đông mềm chỉnh nhiều mức nhiệt trên tủ cao cấp","Hai tính năng hoàn toàn giống nhau","Fresh 0 Zone là ngăn làm đá"],0,"Hãy kiểm tra tính năng đúng theo từng model: LTB26BLM/SVM có Fresh 0 Zone, còn LTB21BLMD/SVMD không có."],
+["Khách phân vân hai tủ Side-by-Side LSI63BLMA và GR-B256BL. Điểm khác nào đúng?",["LSI63BLMA có lấy nước ngoài, Linear Cooling, làm đá tự động, chẩn đoán thông minh; GR-B256BL không có lấy nước ngoài và Linear Cooling, khay đá xoay","Hai tủ giống nhau hoàn toàn","GR-B256BL nhiều tính năng hơn"],0,"GR-B256BL là lựa chọn Side-by-Side kinh tế hơn nhưng bớt tính năng. Hãy hỏi khách có cần lấy nước, đá ngoài và giữ tươi lâu không."]
+);
+D[3].q.push(
+["Khách chung cư nhỏ muốn giặt và sấy gọn một cụm. Mô tả nào đúng về Tháp giặt sấy?",["Hai máy liền thân, bảng điều khiển đồng bộ; ví dụ giặt 16 phút + sấy 43 phút, tổng khoảng 59 phút; sấy bơm nhiệt tự làm sạch bình ngưng bằng nước tái chế","Chỉ có chức năng giặt","Phải xả nước ngưng thủ công"],0,"Tháp giặt sấy tiết kiệm diện tích và thao tác. Thời gian chỉ là ví dụ trong tài liệu, nên khi tư vấn hãy nói 'khoảng'."],
+["Khách chọn máy giặt cửa trước đời AI Wash 1.0 như FX1413N5G, FX1410N5G. Nhận định nào đúng?",["Vẫn có giặt hơi nước và lọc vi nhựa, nhưng màn LED, TurboWash, không tự phân bổ nước giặt","Có AIDD 2.0, màn LCD và tự phân bổ nước","Không có giặt hơi nước"],0,"Đây là nhóm giá mềm. Muốn AIDD 2.0, TuboWash360, LCD và tự phân bổ nước giặt thì nâng lên nhóm FX141xS3KA hoặc R3KA."]
+);
+D[4].q.push(
+["Khách hỏi Aero Booster PET khác Alpha PET 2 tầng ở điểm nào?",["Aero Booster PET (AS55GGSY0) mỏng hơn, tiết kiệm hơn 40% diện tích sàn, phù hợp khoảng 52,8 m², có Dual Airflow và chế độ Sleep 21 dB; Alpha PET 2 tầng phủ tới 104 m²","Aero Booster PET dùng cho diện tích lớn hơn Alpha PET","Hai máy giống nhau hoàn toàn"],0,"Chọn theo diện tích và không gian: phòng nhỏ đến vừa cần máy mỏng thì Aero Booster PET, phòng rất rộng hoặc có bé nhỏ thì Alpha PET 2 tầng."],
+["Khách muốn một thiết bị vừa quạt vừa lọc khí. Nhận định nào đúng về Aero Tower Hit?",["Là quạt lọc khí, gió góc rộng hoặc gió tự nhiên, phù hợp phòng khoảng 23 m²; chỉ bản FS15GPCJ0 (Heating) có thêm chế độ sưởi 1.500W","Tất cả các bản đều có sưởi","Phù hợp phòng 104 m²"],0,"Aero Tower Hit là lựa chọn cho phòng nhỏ, hợp khách muốn quạt cả năm. Cần phân biệt FS15GPBK0 với bản có sưởi."],
+["Khách thấy máy hút ẩm DD20 ghi 20 lít/ngày ở nơi này nhưng 34 lít/ngày ở nơi khác. Giải thích nào đúng?",["Cùng một máy nhưng điều kiện thử khác nhau: 20 L ở 26,7°C RH60%, 34 L ở 30°C RH80%; khi so sánh phải cùng điều kiện","Đó là hai máy khác nhau","Tài liệu in sai"],0,"Công suất hút ẩm phụ thuộc nhiệt độ và độ ẩm khi thử. Nên nói rõ điều kiện khi so sánh với hãng khác."]
+);
+const RB={n:"Máy rửa bát",d:"Nguồn: Cẩm nang Máy rửa bát",q:[X.q[0],X.q[4],X.q[5],
+["Khách hỏi: 'Có phải rửa sơ chén bát trước khi cho vào máy không?'. Trả lời nào đúng với máy có TrueSteam?",["Không cần rửa sơ: hơi nước nóng 100°C làm mềm mảng thức ăn khô cứng và dầu mỡ, đồng thời diệt khuẩn 99,99% và giảm khoảng 30% vết đốm nước","Bắt buộc rửa sạch hoàn toàn trước","Chỉ cần rửa sơ bát nhựa"],0,"Điểm bán lớn với khách ngại mất công. Lưu ý chỉ áp dụng cho model có TrueSteam (T trong mã), model N như LDN14BLA5 không có."],
+["Khách hỏi vì sao máy rửa bát 4 cánh QuadWash rửa tốt hơn loại 2 cánh. Câu trả lời nào đúng?",["4 tay phun xoay đa chiều, tia nước áp lực cao, mật độ dày, tới được khe nhỏ và bát đĩa hình dáng phức tạp","4 cánh chỉ để giảm tiếng ồn","2 cánh phun mạnh hơn nên rửa sạch hơn"],0,"QuadWash là công nghệ độc quyền của LG, thay vì chỉ 2 tay phun như máy thông thường."],
+["Gia đình 2 người, mỗi ngày ít chén bát, khách lo tốn nước điện. Gợi ý nào đúng?",["Dùng chế độ Rửa bán tải: chọn giàn trên hoặc dưới riêng, chu trình ngắn hơn, tiết kiệm thời gian, nước và điện","Phải chờ đầy máy mới được rửa","Máy 14 bộ không phù hợp mọi gia đình"],0,"14 bộ tương đương khoảng 2–3 bữa ăn của người Việt. Rửa bán tải giúp gia đình ít người dùng linh hoạt."],
+["Khách ngại để máy đóng kín qua đêm vì hay ăn mắm, hải sản, đồ đậm mùi. Tính năng nào giải quyết?",["Sấy tự động hé cửa (bật/tắt được): tránh lưu mùi và hấp hơi ngược, sáng hôm sau chén ráo, sạch","Phải mở cửa thủ công","Bật Wi-Fi ThinQ"],0,"Đây là đặc điểm thiết kế dành cho thói quen người Việt: rửa buổi tối, sáng hôm sau lấy chén ra dùng."],
+["Khách so sánh LDT14BGA3 và LDN14BLA5. Nhận định nào đúng?",["LDT14BGA3: có TrueSteam, 10 chương trình, 41 dB, bảng điều khiển ẩn phía trên; LDN14BLA5: không TrueSteam, 9 chương trình, 46 dB","Hai máy giống nhau","LDN14BLA5 có TrueSteam còn BGA3 thì không"],0,"Đọc mã: chữ T là có TrueSteam, chữ N là không. Số 14 là 14 bộ, BG là màu be, BL là đen, SV là bạc."],
+["Khách hỏi về bảo hành máy rửa bát LG. Câu trả lời nào đúng?",["Bảo hành máy 2 năm; động cơ Direct Drive Inverter bảo hành 10 năm","Toàn bộ máy 10 năm","Máy 10 năm, động cơ 2 năm"],0,"Nói rõ phạm vi bảo hành: 10 năm áp dụng cho động cơ."],
+["Tình huống: Gia đình người Việt thường ăn mắm, hải sản, rửa chén buổi tối, khách ngại phải rửa sơ và lo mùi trong máy qua đêm, ngân sách khoảng 17–18 triệu. Hãy tư vấn cho khách.","LDT14BLA4|LDT14SVA4","Model: LDT14BLA4 (17,99 triệu) hoặc LDT14SVA4 (16,99 triệu).","Dòng: Máy rửa bát LG 14 bộ, có TrueSteam và QuadWash.","Lý do: TrueSteam hơi nước 100°C nên không cần rửa sơ, diệt khuẩn 99,99%; QuadWash rửa sạch mọi góc; sấy tự động hé cửa tránh lưu mùi qua đêm; bảng điều khiển tiếng Việt; động cơ Inverter bảo hành 10 năm.","Thuyết phục/thay thế: LDN14BLA5 (15,99 triệu) rẻ hơn nhưng không có TrueSteam. LDT14BGA3 (20,63 triệu) màu be, tay nắm thép không gỉ, bảng điều khiển ẩn phía trên. (Giá: Q4 Promotion)"]]};
+const VS={n:"Lò vi sóng",d:"Nguồn: Snapcard (ngành hàng HS)",q:[X.q[1],
+["Khách chỉ hâm cơm, rã đông cho 2 người, ngân sách hạn chế. Cách tư vấn nào hợp lý?",["MS2032 (20 L, 700W, Non-Inverter) đủ cho hâm nóng, rã đông, nấu cơ bản; nâng cấp lên MS2535GIK (3,53 triệu) nếu muốn nóng đều hơn","Bắt buộc mua MS3032JAS","Không lò nào hợp"],0,"Tư vấn theo nhu cầu: dòng 32 là không Inverter. Dòng 35 là Inverter, chỉnh công suất chính xác."],
+["Khách gia đình đông người, ưu tiên khoang lớn nhất. Chọn model nào?",["MS3032JAS: 30 L, 900W, mở cửa bằng nút nhấn (Non-Inverter)","MS2535GIK vì Inverter nên khoang lớn hơn","MS2032GAS: 20 L"],0,"Dung tích lớn nhất là 30 L ở MS3032JAS. Nếu khách ưu tiên nóng đều và êm hơn thì cân nhắc MS2535GIK 25 L Inverter."],
+["Khách hỏi cách đọc mã MS2535GIK. Câu trả lời nào đúng?",["MS = lò vi sóng Solo, 25 = 25 lít, 35 = Inverter (32 = không Inverter), GIK = màu be (GAS, JAS = đen)","25 là công suất 2,5 kW","GIK là màu đen"],0,"Giúp nhân viên phân biệt nhanh các model tại quầy."],
+["Khách hỏi lớp phủ Anti-Bacterial EasyClean và đèn LED có ích gì?",["Lớp phủ Ion dễ lau, kháng khuẩn tới 99,99%; đèn LED trắng giúp quan sát độ chín của thực phẩm","Kháng khuẩn bằng tia UV","Lò tự rửa hoàn toàn"],0,"Hai điểm này có ở cả các model 20 L, 25 L và 30 L trong tài liệu."]]};
+const MH={h:"Hãy viết câu trả lời như khi nói với khách: <b>có được bồi thường không</b>, <b>căn cứ theo điều khoản</b>, và <b>khách cần làm gì tiếp theo</b>.",c:["Tôi đã nói rõ trường hợp này có hay không được bồi thường","Tôi đã nêu căn cứ trong điều khoản (rủi ro được bảo hiểm hoặc điểm loại trừ)","Tôi đã hướng dẫn khách việc cần làm tiếp theo"],a:"Bạn đã nhắc đến điểm chính của tình huống.",b:"Chưa thấy điểm chính của tình huống trong câu trả lời của bạn."};
+const MIC={n:"Bảo hiểm MIC",d:"Bảo hiểm đi kèm bắt buộc khi mua sản phẩm qua LG Subscribe. Nguồn: Chương trình bảo hiểm thiết bị điện tử MIC",q:[
+["MIC là đơn vị nào trong chương trình bảo hiểm này?",["Tổng Công ty Cổ phần Bảo hiểm Quân đội, bên chịu trách nhiệm bồi thường cho khách hàng","Trung tâm điện máy bán sản phẩm","Trung tâm sửa chữa của LG"],0,"MIC là Tổng Công ty Cổ phần Bảo hiểm Quân đội. Khi có sự kiện bảo hiểm, MIC là bên bồi thường. Khách hàng trong tài liệu gọi là NĐBH, tức là chủ sở hữu thiết bị được bảo hiểm."],
+["Thiết bị cần đáp ứng điều kiện nào để được bảo hiểm?",["Mua mới chính hãng tại cửa hàng hoặc website của LG, còn bảo hành tối thiểu 06 tháng","Mua cũ ở bất kỳ cửa hàng nào","Chỉ cần là thiết bị điện tử, không cần mua tại LG"],0,"Tài liệu nêu: mua mới chính hãng tại hệ thống cửa hàng/website của LG, có bảo hành tối thiểu 06 tháng, và dùng trong phạm vi lãnh thổ Việt Nam. Các nhóm sản phẩm gồm tivi, tủ lạnh, máy giặt, máy sấy, máy lạnh, máy lọc không khí, máy hút ẩm, lò vi sóng và nhiều thiết bị khác."],
+["Trường hợp nào dưới đây thuộc rủi ro chính được MIC bảo hiểm?",["Thiết bị hỏng do hỏa hoạn, sét đánh, cháy nổ hoặc do giông bão, lũ lụt, ngập lụt do triều cường","Thiết bị bị mất trộm","Thiết bị bị trầy xước vỏ ngoài"],0,"Rủi ro chính gồm: hỏa hoạn, sét đánh, cháy nổ; và thiệt hại do giông bão, gió xoáy, lũ lụt, ngập lụt do triều cường. Trộm cắp và trầy xước nằm trong phần không bồi thường."],
+["Thiệt hại do chất lỏng (ví dụ đổ nước vào thiết bị) và do tai nạn bất ngờ (rơi, va đập) được bảo hiểm trong thời gian nào?",["Chỉ trong thời hạn bảo hiểm năm đầu tiên","Trong tất cả các năm","Chỉ từ năm thứ hai trở đi"],0,"Hai rủi ro này là rủi ro bổ sung, chỉ áp dụng trong thời hạn bảo hiểm năm đầu tiên. Đây là điểm cần nói rõ với khách."],
+["Thiết bị bị mất trộm thì MIC xử lý thế nào?",["Không bồi thường, vì trộm cắp hoặc mất trộm nằm trong điểm loại trừ","Bồi thường toàn bộ giá trị","Bồi thường 50% giá trị"],0,"Trộm cắp hoặc bị mất trộm là điểm loại trừ. Các trường hợp thất lạc, bị bỏ lại hoặc biến mất không giải thích được cũng không được bồi thường."],
+["Remote, chân đế, giá treo, dây cáp của thiết bị bị hỏng thì sao?",["Không được bồi thường, vì phụ kiện là điểm loại trừ","Được bồi thường như thiết bị chính","Chỉ được bồi thường năm đầu"],0,"Tổn thất đối với phụ kiện như thiết bị điều khiển từ xa, chân đế, ăng ten, dây cáp, giá treo không được bồi thường. Thiệt hại thẩm mỹ bên ngoài (trầy xước, sứt mẻ) cũng không được bồi thường."],
+["Số tiền bảo hiểm (mức bồi thường tối đa) được tính như thế nào?",["Bằng giá bán lẻ thiết bị tại hệ thống LG, đã gồm thuế GTGT, không tính khuyến mãi tại thời điểm mua gói bảo hiểm","Bằng giá thiết bị sau khi trừ khuyến mãi","Do khách hàng tự chọn mức"],0,"Số tiền bảo hiểm là giới hạn bồi thường tối đa. Không giới hạn số vụ tổn thất, nhưng tổng giá trị sửa chữa/thay thế không vượt Số tiền bảo hiểm. Nếu chi phí vượt thì khách tự chịu phần chênh lệch."],
+["Khi được bồi thường, khách có phải tự chịu một khoản mức khấu trừ không? (Mức khấu trừ bảo hiểm là khoản tiền (hoặc tỷ lệ % tổn thất) mà người mua bảo hiểm phải tự chi trả trong mỗi vụ tổn thất trước khi công ty bảo hiểm bồi thường phần còn lại.)",["Không, mức khấu trừ không áp dụng","Có, khách luôn tự trả một phần đầu mỗi lần","Có, nhưng chỉ khi sửa chữa tại trung tâm bảo hành"],0,"Tài liệu ghi rõ mức khấu trừ: không áp dụng. Lưu ý riêng: từ năm thứ hai, khi sửa chữa hoặc thay bộ phận thì áp dụng giảm trừ 20% số tiền bồi thường mỗi năm."],
+["Khi thiết bị gặp sự cố được bảo hiểm, khách cần thông báo cho MIC trong bao lâu?",["Sớm nhất có thể, không quá 07 ngày kể từ ngày xảy ra sự cố","Trong vòng 30 ngày","Trong vòng 15 ngày"],0,"Thông báo qua hotline 1900 55 88 91 hoặc email của MIC. Yêu cầu bồi thường sau 07 ngày kể từ ngày xảy ra sự kiện là điểm loại trừ, trừ khi MIC chấp thuận bằng văn bản. Còn 30 ngày là thời hạn gửi hồ sơ, chứng từ theo yêu cầu của MIC."],
+["Thiết bị bị hỏng, khách tự mang đến tiệm sửa chữa bên ngoài rồi gửi hóa đơn cho MIC được không?",["Không, khách không được tự sửa hoặc tự chọn trung tâm sửa chữa","Được, miễn là có hóa đơn","Được, nếu sửa trong 7 ngày"],0,"Khách không tự sửa chữa thiết bị và không tự chọn trung tâm sửa chữa. Hóa đơn sửa chữa cần từ trung tâm sửa chữa được ủy quyền."],
+["Khi nào MIC bồi thường bằng thiết bị mới thay vì sửa chữa?",["Khi thiết bị không thể sửa chữa hoặc chi phí sửa chữa lớn hơn 75% giá trị thiết bị mới","Mỗi khi thiết bị hỏng","Khi chi phí sửa chữa lớn hơn 50% giá trị thiết bị mới"],0,"Thiết bị thay thế cùng mã sản phẩm và thông số kỹ thuật, có thể khác màu. Nếu không còn bán, MIC bồi thường thiết bị có chức năng, thông số tương đương hoặc gần nhất, giá không cao hơn Số tiền bảo hiểm. Thiết bị cũ thuộc về MIC."],
+["Khi yêu cầu bồi thường, khách cần chuẩn bị những giấy tờ nào?",["Hóa đơn mua hàng, giấy chứng nhận bảo hiểm, hình ảnh thiết bị bị hư hỏng, và hóa đơn từ trung tâm sửa chữa được ủy quyền (nếu sửa chữa)","Chỉ cần căn cước công dân","Chỉ cần hình ảnh thiết bị bị hư hỏng"],0,"Nếu thiết bị bị cháy, nổ thì cần thêm hình ảnh hiện trường, nguyên nhân. MIC chi trả trong vòng 15 ngày kể từ ngày hai bên thống nhất khoản bồi thường. Khách tra cứu giấy chứng nhận bảo hiểm tại baohiem.mic.vn/tra-cuu bằng số CCCD/HC/CC."],
+["Tình huống: Khách mua máy giặt LG qua LG Subscribe (đã kèm bảo hiểm MIC). Sau vài tháng máy tự nhiên không hoạt động dù khách dùng bình thường, không rơi, không vào nước. Khách hỏi: Bảo hiểm MIC có bồi thường không? Hãy tư vấn cho khách.","bảo hành","Có bồi thường không: Thường không thuộc bảo hiểm MIC. Hỏng hóc thuộc phạm vi bảo hành của nhà sản xuất là điểm loại trừ của MIC.","Căn cứ trong tài liệu: MIC không bồi thường thiệt hại thuộc phạm vi bảo hành của nhà sản xuất, lỗi thiết kế, vật liệu kém chất lượng, lỗi do tay nghề trong sản xuất, hao mòn tự nhiên hoặc khuyết tật vốn có.","Việc khách cần làm: Dùng bảo hành của nhà sản xuất. Nếu nguyên nhân là sự kiện được bảo hiểm (cháy nổ, sét đánh, giông bão, ngập lụt, hoặc rơi, đổ nước trong năm đầu) thì báo MIC.","Lưu ý khi nói với khách: Giải thích hai lớp bảo vệ: bảo hành lo lỗi của nhà sản xuất, bảo hiểm MIC lo tổn thất do các sự kiện được bảo hiểm. Không hứa MIC bồi thường mọi hỏng hóc.",MH],
+["Tình huống: Khách hàng ở miền Trung, mua máy giặt LG qua LG Subscribe (đã kèm bảo hiểm MIC). Khu vực bị lũ, nước ngập làm máy giặt hỏng. Hãy sắp xếp các bước khách hàng cần thực hiện để yêu cầu bồi thường (claim) theo đúng hướng dẫn của MIC.",{o:["Thông báo tổn thất cho MIC (nêu rõ thiết bị bị tổn thất, nguyên nhân là lũ lụt, mức độ tổn thất) sớm nhất có thể, không quá 07 ngày kể từ ngày xảy ra sự cố, qua hotline 1900 55 88 91 hoặc email của MIC","Không tự sửa máy giặt và không tự chọn trung tâm sửa chữa","Máy được sửa chữa tại trung tâm sửa chữa được ủy quyền (khách giữ hóa đơn sửa chữa và chụp hình ảnh máy sau sửa chữa). Nếu không thể sửa hoặc chi phí sửa lớn hơn 75% giá trị máy mới thì thay máy mới cùng mã sản phẩm (khách giữ hóa đơn mua mới)","Hoàn thiện và gửi hồ sơ cho MIC trong vòng 30 ngày kể từ ngày thông báo lần đầu: hóa đơn mua hàng, giấy chứng nhận bảo hiểm, hình ảnh máy giặt hư hỏng, hóa đơn sửa chữa hoặc hóa đơn mua mới","MIC và khách hàng thống nhất khoản bồi thường","MIC chi trả bồi thường trong vòng 15 ngày kể từ ngày hai bên thống nhất khoản bồi thường"]},"Lưu ý: Lũ lụt thuộc rủi ro chính được bảo hiểm, không bị giới hạn ở năm đầu tiên như rủi ro rơi, đổ nước. Không có mức khấu trừ. Từ năm thứ hai, khi sửa chữa hoặc thay bộ phận có giảm trừ 20% số tiền bồi thường mỗi năm. Thiết bị hỏng hoặc được thay thế thuộc về MIC. Khách không nên tự sửa vì MIC sẽ không bồi thường cho việc tự sửa."]]};
+D.push(RB,VS,MIC);
+const CHIPS=["Inverter","Premium: Cao cấp","Deluxe: Sang trọng","Economical: Tiêu chuẩn","Cooling Only: làm lạnh","Heat-pump: 2 chiều nóng/lạnh","09 = 9.000 BTU (1.0 HP)","12 = 12.000 BTU (1.5 HP)","18 = 18.000 BTU (2.0 HP)","24 = 24.000 BTU (2.5 HP)","Matte: Vỏ mờ","Glossy: Vỏ bóng","Thế hệ 1","Thế hệ 2"];
+const NQ=["Cách đọc tên điều hòa LG 2026: hãy ghép ý nghĩa đúng vào từng ký tự của tên model dưới đây.",{dd:[{m:"IDH18M1",p:["I","D","H","18","M","1"],a:[0,2,5,8,10,12]},{m:"IEC12M2",p:["I","E","C","12","M","2"],a:[0,3,4,7,10,13]},{m:"IPC09M1",p:["I","P","C","09","M","1"],a:[0,1,4,6,10,12]}]},"Mỗi ký tự trong tên model cho biết một thông tin: loại máy, dòng sản phẩm, chức năng (làm lạnh hay 2 chiều), công suất BTU, kiểu vỏ và thế hệ. Xem bảng hướng dẫn bên dưới để đọc được mọi model điều hòa 2026.",'<h3>Cách đọc tên điều hòa LG 2026 (ví dụ: IPC09M1)</h3><div class="big">I P C 09 M 1</div><table><tr><th>Ký tự</th><th>Ý nghĩa</th><th>Giải thích</th></tr><tr><td>I</td><td>Inverter</td><td>Điều hòa treo tường Inverter</td></tr><tr><td>P</td><td>Dòng sản phẩm</td><td>P (Premium): Cao cấp<br>D (Deluxe): Sang trọng<br>E (Economical): Tiêu chuẩn</td></tr><tr><td>C</td><td>Loại</td><td>C (Cooling only): chỉ làm lạnh<br>H (Heat-pump): 2 chiều nóng/lạnh</td></tr><tr><td>09</td><td>BTU làm lạnh</td><td>09: 9.000 BTU (1.0 HP)<br>12: 12.000 BTU (1.5 HP)<br>18: 18.000 BTU (2.0 HP)<br>24: 24.000 BTU (2.5 HP)</td></tr><tr><td>M</td><td>Kiểu vỏ</td><td>Matte (M): vỏ mờ<br>Glossy: vỏ bóng</td></tr><tr><td>1</td><td>Thế hệ</td><td>1: Thế hệ 1<br>2: Thế hệ 2</td></tr></table><p><b>Một số trường hợp đặc biệt:</b></p><ul><li>IACxxB1: B = mặt dàn lạnh bằng kính màu đen</li><li>IDCxxB2: B = lưới gió chia đôi (ở cửa trên) màu đen</li><li>IDCxxM2: không có B = lưới gió chia đôi (ở cửa trên) màu bạc</li><li>IDCxxS1: mặt dàn lạnh là vỏ bóng (chỉ bán ở kênh online)</li><li>IFC: F là Fighting (dòng chiến giá trên thị trường)</li></ul><p class="m">Nguồn: Line up máy lạnh 2026 (LG GTM Training)</p>'];
+D[0].q.unshift(NQ);
+const rk=q=>q[1]&&q[1].dd?0:isM(q)?1:2;D.forEach(c=>c.q.sort((a,b)=>rk(a)-rk(b)));
+const G=[
+[["AI Air","Làn gió thông minh tự chuyển qua các bước (gió thổi trực tiếp, rồi làn gió dịu Soft Air) dựa trên cảm biến nhiệt độ và điều kiện phòng, không có thời gian cố định. Chỉ có ở IPC, IDC, IDH."],
+["Cửa gió kép (Dual Vane) và Soft Air","2 cánh gió thổi lên xuống đi xa và nhanh hơn: làm lạnh nhanh hơn 23%, làm ấm nhanh hơn 6%, gió xa hơn 22% (tới 22 m). Soft Air cho tùy chỉnh nhiệt độ gió (9 mức) và tốc độ gió (5 mức) để không bị lạnh buốt."],
+["Cảm biến phát hiện người","Chỉ có ở IPC. Nhận biết người trong phòng ở khoảng cách hơn 5 m, tự chỉnh hướng gió (thổi trực tiếp hoặc tránh người) và chuyển sang tiết kiệm hoặc tắt máy khi vắng người (20–120 phút, mặc định 20 phút)."],
+["Phát hiện cửa sổ mở","Khi cửa sổ mở làm nhiệt độ phòng chênh lệch quá mức, máy chuyển sang chế độ tiết kiệm năng lượng để tránh hao điện."],
+["Độ ẩm dễ chịu","Cảm biến độ ẩm giúp không khí không quá ẩm cũng không quá khô ở nhiệt độ khách mong muốn."],
+["Chế độ Giấc ngủ+","Tự điều chỉnh nhiệt độ theo thói quen dùng máy của khách, cài tối đa 12 giờ, chỉ ở chế độ làm mát, nhiệt độ ban đầu 22–28°C."],
+["Dual Inverter","Máy nén biến tần hoạt động ở dải tần rộng: tiết kiệm điện tới 70%, làm lạnh nhanh hơn 40%, bảo hành máy nén 10 năm (IFC là máy nén Inverter, bảo hành 5 năm)."],
+["Kiểm soát năng lượng chủ động và kW Manager","Chọn mức điện năng tiêu thụ 100%, 80%, 60%, 40%. Trên ThinQ có thể đặt giới hạn điện năng, máy tự cân đối lại các ngày còn lại."],
+["Volt Care","Bảo vệ máy khi điện áp dao động, chạy liên tục trong dải 160V–275V, không cần lắp thêm ổn áp."],
+["Tự làm sạch+ và Đóng băng làm sạch","Tự làm sạch+ tự tính thời gian sấy dàn lạnh 10–20 phút (bản cũ cố định 30 phút). Đóng băng làm sạch: đóng băng dàn lạnh, rã băng cuốn trôi bụi bẩn rồi làm khô, bật qua ThinQ."],
+["Ionizer++ và màng lọc PM2.5","Plasmaster Ionizer++ phát hơn 10.000 tỷ ion, loại bỏ 99,9% vi khuẩn bám trên bề mặt trong 60 phút (điều kiện thử nghiệm). Màng lọc PM2.5 loại bỏ 90% bụi mịn trong 275 phút (model thử nghiệm)."],
+["Gold Fin và gas R32","Gold Fin là lớp phủ chống ăn mòn dàn tản nhiệt, tăng tuổi thọ máy. Gas R32 giúp giảm lượng khí thải tới 75% so với R410A."]],
+[["AI Processor α11 và α8 Gen3","Chip xử lý AI tối ưu hình ảnh và âm thanh theo từng cảnh. OLED W6, G6, C6 và Micro RGB dùng α11; OLED B6 và QNED86/90 dùng α8."],
+["Hyper Radiant RGB","Công nghệ OLED cho độ sáng cao hơn tới 3.9 lần (W6, G6) và 3.2 lần (C6) so với OLED cơ bản. Không có trên G6 97 inch và C6 55/65 inch."],
+["OLED evo: đen tuyệt đối","Màu đen tuyệt đối, tương phản vô hạn, màu sắc hoàn hảo dù sáng hay tối, kèm lớp chống phản chiếu cao cấp."],
+["Zero Connect Box (OLED W6)","Hộp kết nối không dây truyền hình ảnh và âm thanh 4K 165Hz đến TV dày chỉ 9.9 mm, hộp nhỏ gọn hơn bản trước 35%."],
+["Micro RGB và Mini RGB","Công nghệ RGB mới cho màu sắc sống động, phủ 100% ba hệ màu BT.2020, DCI-P3, Adobe RGB. MRGB96 là Micro RGB (chip α11); MRGB86 là Mini RGB (chip α8)."],
+["QNED Mini LED","Dynamic QNED Color cho màu sắc rực rỡ, MiniLED cho độ tương phản tốt, có kích thước lớn tới 115 inch (QNED90)."],
+["webOS 26 và Re:New","4 phiên bản nâng cấp trong 5 năm, cùng bảo mật LG Shield bảo vệ dữ liệu."],
+["AI Magic Remote và tính năng AI","AI Gợi ý, tìm kiếm nâng cao với Copilot và Gemini, AI Chatbot hỗ trợ xử lý lỗi, nhận diện giọng nói cá nhân (Voice ID), trang cá nhân My Page."],
+["Gaming","OLED C6/G6/W6 hỗ trợ VRR lên tới 165Hz (B6: 144Hz), G-Sync, FreeSync Premium, GeForce NOW 4K 120Hz, 4 cổng HDMI 4K 120Hz."],
+["Eyesafe bảo vệ mắt","Giảm ánh sáng xanh còn khoảng 35%, màn hình không nhấp nháy (flicker-free)."],
+["WOW Synergy","Kết nối TV với soundbar LG: WOW Cast (không cần dây nối), WOW Orchestra (loa TV và soundbar cùng phát), WOW Interface (kiểm tra kết nối ngay trên TV)."]],
+[["InstaView","Gõ 2 lần vào cửa kính để nhìn thấy bên trong mà không mở tủ, giảm thất thoát khí lạnh tới 41%."],
+["Door Cooling+","Làm lạnh từ phía cửa, khí lạnh tỏa đều và nhanh hơn, làm lạnh nhanh hơn 49 phút so với hệ thống thông thường."],
+["Linear Cooling","Giữ nhiệt độ dao động trong khoảng ±0.5°C, giúp rau củ tươi tới 7 ngày."],
+["Fresh Converter+ và Fresh 0 Zone","Fresh Converter+ là ngăn đông mềm chỉnh 3 mức nhiệt -3°C, 0°C, 3°C, chế biến ngay không cần rã đông. Fresh 0 Zone là ngăn 0°C trên một số tủ ngăn đá trên."],
+["Hygiene Fresh+","Hệ thống lọc khử mùi và diệt khuẩn, giúp tủ sạch, hạn chế mùi như sầu riêng, cá, mắm."],
+["Lấy nước, lấy đá ngoài và UVnano","Lấy nước, đá ngoài không cần mở cửa. UVnano ở dòng Side-by-Side diệt tới 99,99% vi khuẩn ở vòi nước. Khay đá lớn tới 9.7L, khoảng 100 viên đá."],
+["Cleaning Time","Vệ sinh tủ không cần ngắt điện: tạm dừng làm lạnh và cảnh báo cửa trong 15 phút, đèn vẫn sáng, sau đó tự làm lạnh trở lại."],
+["Smart Inverter Compressor","Máy nén tiết kiệm năng lượng và bền, bảo hành máy nén 10 năm (dòng ngăn đá trên, tủ 1 cửa)."],
+["LG ThinQ","Điều chỉnh nhiệt độ từ xa, làm lạnh nhanh, cảnh báo khi mở tủ quá lâu, chẩn đoán lỗi thông minh."],
+["Thiết kế âm tủ","Bản lề mới cho tủ French Door liền mạch với kệ bếp, không kẽ hở."]],
+[["AIDD (AI Direct Drive)","Truyền động trực tiếp kết hợp AI: nhận biết sợi vải, khối lượng, độ bẩn (AIDD 2.0) để chọn chu trình giặt phù hợp với 6 chuyển động giặt."],
+["TurboWash360 và TurboWash3D","Tia nước 3D đẩy nhanh chu trình giặt: lồng ngang khoảng 39 phút, lồng đứng khoảng 29 phút."],
+["Steam+ và Chăm sóc dị ứng","Giặt hơi nước diệt vi khuẩn và giảm tác nhân gây dị ứng như mạt bụi, phấn hoa, lông thú. Chu trình được Intertek kiểm nghiệm."],
+["Phân bổ nước giặt, xả tự động","Tự phân phối nước giặt, xả theo khối lượng đồ. Đủ cho tối đa 31 lần giặt ở lồng ngang, 15 lần ở lồng đứng (chỉ một số model)."],
+["Lọc vi nhựa","Giảm hư hao sợi vải và giảm tới 60% lượng vi nhựa mỗi lần giặt."],
+["Lồng giặt thép không gỉ","Độ bền cao, hạn chế môi trường cho vi khuẩn phát triển."],
+["Máy sấy bơm nhiệt Dual Inverter","AI Dry nhận biết vải và độ ẩm, TurboDry sấy 5 kg trong 81 phút, Allergy Care ở 60–65°C diệt 99.9% mạt bụi, tự làm sạch dàn ngưng tụ."],
+["Tháp giặt sấy","Máy giặt và máy sấy liền thân, bảng điều khiển đồng bộ, tự làm sạch bình ngưng bằng nước tái chế, ví dụ giặt 16 phút và sấy 43 phút, tổng khoảng 59 phút."],
+["Styler: chăm sóc quần áo","AutoFresh hút ẩm, Dual TrueSteam, móc treo chuyển động xoắn 350 lần/phút (đời 2023: 200), bàn là hơi nước và màn LCD cảm ứng ở bản SC5GMR/SC5MBR."],
+["LG ThinQ","Điều khiển từ xa, theo dõi chu trình, tải thêm chu trình giặt, nhận thông báo, chẩn đoán lỗi thông minh."]],
+[["Bộ 3 lớp lọc","Màng lọc thô, HEPA 13 và màng lọc xúc tác quang, lọc 99.999% bụi siêu mịn PM0.01."],
+["Pet Care","Loại thêm 94% mùi thú cưng và 30% lông thú nhờ bộ lọc xúc tác quang (Alpha Pet)."],
+["Allergy Care","Plasma Ionizer kết hợp UVNano loại bỏ 99.9% vi khuẩn, vi rút, tác nhân gây dị ứng, mùi hôi và nấm mốc."],
+["Baby Care (chế độ Single)","Lọc không khí ở tầng dưới, nơi trẻ nhỏ hoạt động. Chỉ có ở Alpha Pet 2 tầng."],
+["Clean Booster và quạt Boeing 747","Đẩy khí sạch xa hơn 9 m, góc nâng 62°. Quạt đưa khí rộng hơn 10% và giảm tiếng ồn 7%."],
+["Diện tích phủ","Alpha Pet 2 tầng phù hợp tới 104 m², Alpha Pet 1 tầng tới 61.2 m²."],
+["Máy hút ẩm Dual Inverter","2 đĩa nén đặt lệch pha, hút ẩm mạnh, êm, tiết kiệm điện. Bảo hành máy nén 10 năm, thân máy 1 năm. DD20: 34 L/ngày (khoảng 86 m²), DD23: 40 L/ngày (khoảng 99 m²)."],
+["UV nano và Ionizer trên máy hút ẩm","UV nano diệt 99.99% vi khuẩn bám trên cánh quạt; Ionizer kháng khuẩn, khử mùi. Tự động làm sạch để tránh nấm mốc, mùi hôi."],
+["Sấy đồ và phụ kiện","Chế độ sấy tủ quần áo, giày, đồ giặt, kèm vòi chữ T (tủ quần áo) và chữ Y (giày). Bộ lọc HEPA bán rời."],
+["LG ThinQ","Theo dõi, điều khiển từ xa, thông báo độ ẩm cao, đầy bình nước, kiểm tra tình trạng bộ lọc, chẩn đoán lỗi."]],
+[["QuadWash","4 tay phun xoay đa chiều, tia nước áp lực cao làm sạch mọi ngóc ngách."],
+["TrueSteam","Hơi nước nóng 100°C làm mềm mảng bám khô cứng và dầu mỡ nên không cần rửa sơ, diệt khuẩn 99,99%, giảm khoảng 30% vết đốm nước. Một số model (mã có N) không có TrueSteam."],
+["Sấy ngưng tụ và tự mở hé cửa","Cửa tự hé sau khi sấy để thoáng khí, chén bát khô ráo, hạn chế mùi."],
+["Rửa bán tải","Chọn rửa giàn trên hoặc dưới riêng, tiết kiệm nước, điện và thời gian khi ít chén bát."],
+["EasyRack và Smart Rack+","Giá đỡ thông minh dễ tùy chỉnh, tận dụng tối đa không gian. LDN14BLA5 không có Smart Rack+."],
+["Động cơ Inverter Direct Drive","Êm và bền, động cơ bảo hành 10 năm (máy bảo hành 2 năm)."],
+["Tải 14 bộ","Rửa tối ưu khoảng 14 bộ chén đĩa, tương đương 2–3 bữa ăn của người Việt."],
+["LG Objet Collection và ThinQ","Gam màu đồng điệu cho cả căn bếp. ThinQ điều khiển từ xa, tải thêm chu trình, Smart Diagnosis phát hiện lỗi."]],
+[["Smart Inverter","Điều chỉnh công suất chính xác 300–1000W, vi sóng nhanh và đều hơn (chỉ MS2535GIK; các model 20 L và 30 L là Non-Inverter)."],
+["Anti-Bacterial EasyClean","Lớp phủ Ion giúp dễ vệ sinh, kháng khuẩn tới 99,99%."],
+["Bàn xoay ổn định","6 bánh xe phân tán trọng lượng, chịu tải tối đa 2,5 kg (chỉ MS2535GIK)."],
+["Đèn LED trắng","Quan sát độ chín của thực phẩm từ bên ngoài."],
+["Cách đọc mã model","MS2535GIK: MS là lò vi sóng Solo, 25 là 25 lít, 35 là Inverter (32 là không Inverter), GIK là màu be (GAS, JAS là màu đen)."],
+["Dung tích và cách mở cửa","25 L (MS2535GIK), 20 L (MS2032), 30 L (MS3032JAS). Cửa kéo sang bên, riêng MS3032JAS mở bằng nút nhấn."]],
+[["NĐBH (khách hàng)","Chủ sở hữu thiết bị được bảo hiểm."],
+["MIC","Tổng Công ty Cổ phần Bảo hiểm Quân đội, bên chịu trách nhiệm bồi thường."],
+["Điều kiện thiết bị","Mua mới chính hãng tại cửa hàng hoặc website của LG, còn bảo hành tối thiểu 06 tháng, dùng trong lãnh thổ Việt Nam."],
+["Rủi ro chính","Hỏa hoạn, sét đánh, cháy nổ; giông bão, gió xoáy, lũ lụt, ngập lụt do triều cường."],
+["Rủi ro bổ sung","Thiệt hại do chất lỏng và tai nạn bất ngờ (rơi, va đập). Chỉ áp dụng trong năm đầu tiên."],
+["Điểm loại trừ thường gặp","Mất trộm, phụ kiện (remote, chân đế, giá treo, dây cáp), thiệt hại thẩm mỹ, hỏng hóc thuộc bảo hành của nhà sản xuất, hao mòn tự nhiên."],
+["Số tiền bảo hiểm","Bằng giá bán lẻ tại hệ thống LG, đã gồm VAT, không tính khuyến mãi. Không giới hạn số vụ, nhưng tổng bồi thường không vượt số tiền này."],
+["Mức khấu trừ","Không áp dụng."],
+["Thông báo tổn thất","Không quá 07 ngày kể từ ngày xảy ra sự cố, hotline 1900 55 88 91."],
+["Thay thiết bị mới","Khi không sửa được hoặc chi phí sửa lớn hơn 75% giá trị thiết bị mới. Từ năm thứ hai, khi sửa chữa hoặc thay bộ phận có giảm trừ 20% số tiền bồi thường mỗi năm."]]
+];
+D.forEach((c,k)=>{if(G[k]&&D[k].n!=="Bảo hiểm MIC")c.g=G[k]});
+
+D.forEach(c=>c.q.forEach(q=>{if(!isM(q))return;const o=q[1].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o.findIndex(x=>x[1]===q[2]);q[1]=o.map(x=>x[0])}));
+const app=document.getElementById("app");
+let ME=null,DB=null,UID=null,ADMIN=false,PRE=null,VIEW="",DBSTAT="wait";
+(async()=>{
+ try{
+  if(!(window.claude&&claude.use)){DBSTAT="none";return}
+  const db=await claude.use("db"),user=await claude.use("user");
+  if(!db||!user){DBSTAT="none";return}
+  DB=db;UID=await user.id();
+  try{ADMIN=!!(await user.canEdit())}catch(e){}
+  DBSTAT="ok";
+  try{const sn=await DB.doc("results/"+UID).get();if(sn.exists)PRE=sn.data()}catch(e){}
+ }catch(e){DBSTAT="none"}
+ syncUI();
+})();
+function syncUI(){
+ if(VIEW==="login"){
+  const x=document.getElementById("lst");if(!x)return;
+  x.textContent=DBSTAT==="ok"?(PRE?"Đã tìm thấy tài khoản của bạn. Kiểm tra thông tin rồi bấm Vào làm quiz.":"Đã kết nối. Kết quả làm bài sẽ được lưu."):DBSTAT==="none"?"Chưa kết nối được để lưu kết quả (cần mở trang bằng tài khoản Claude đã được chia sẻ). Bạn vẫn có thể làm quiz nhưng kết quả sẽ không được lưu.":"Đang kết nối để lưu kết quả...";
+  if(PRE)[["nm","name"],["ph","phone"],["br","branch"]].forEach(([i,k])=>{const e=document.getElementById(i);if(e&&!e.value)e.value=PRE[k]||""});
+ }else if(VIEW==="home"&&ADMIN)home();
+}
+function login(){
+ VIEW="login";st.c=null;
+ app.innerHTML=`<h1>Bộ quiz training sản phẩm cho PC LG Subscribe</h1><div class="fc"><h2>Đăng nhập</h2><p class="hint">Nhập thông tin để lưu kết quả làm bài. Thông tin này chỉ dùng cho việc đào tạo và người quản lý trang có thể xem.</p><label class="f">Họ và tên<input id="nm" autocomplete="name" maxlength="80"></label><label class="f">Số điện thoại<input id="ph" inputmode="tel" autocomplete="tel" maxlength="16"></label><label class="f">Chi nhánh làm việc<input id="br" maxlength="80"></label><p id="lerr" class="err" role="alert"></p><p id="lst" class="hint"></p><button class="btn" id="lg">Vào làm quiz</button></div>`;
+ const src=ME||PRE||{};
+ [["nm","name"],["ph","phone"],["br","branch"]].forEach(([i,k])=>{document.getElementById(i).value=src[k]||""});
+ syncUI();
+ const go=async()=>{
+  const name=document.getElementById("nm").value.trim().replace(/\s+/g," "),ph=document.getElementById("ph").value.replace(/[\s.\-()]/g,"").replace(/^\+84/,"0"),br=document.getElementById("br").value.trim().replace(/\s+/g," "),er=document.getElementById("lerr");
+  if(name.length<2){er.textContent="Vui lòng nhập họ và tên.";return}
+  if(!/^0\d{9,10}$/.test(ph)){er.textContent="Số điện thoại không hợp lệ (ví dụ 0912345678).";return}
+  if(br.length<2){er.textContent="Vui lòng nhập chi nhánh làm việc.";return}
+  er.textContent="";const b=document.getElementById("lg");b.disabled=true;b.textContent="Đang xử lý...";
+  const base={name,phone:ph,branch:br};
+  if(DB){
+   try{const ref=DB.doc("results/"+UID),sn=await ref.get(),d={...(sn.exists?sn.data():{}),...base,updatedAt:new Date().toISOString()};await ref.set(d);ME=d}
+   catch(e){ME={...(PRE||{}),...base}}
+  }else ME={...base};
+  home();
+ };
+ document.getElementById("lg").onclick=go;
+ app.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")go()});
+}
+function whoBar(){return`<div class="who"><span><b>${E(ME.name)}</b> · ${E(ME.branch)}</span><span>${ADMIN&&DB?'<button class="link" id="adm">Xem kết quả</button> · ':""}<button class="link" id="out">Đăng xuất</button></span></div>`}
+function bindWho(){const a=document.getElementById("adm");if(a)a.onclick=adm;document.getElementById("out").onclick=()=>{ME=null;login()}}
+async function persist(c,m,s){
+ const el=document.getElementById("sv");if(!el)return;
+ const pts=st.s+st.p,max=m+4*s,pct=max?Math.round(pts/max*100):0;
+ if(!DB||!ME){el.textContent="Kết quả này chưa được lưu (chưa kết nối được tài khoản).";return}
+ el.textContent="Đang lưu kết quả...";
+ try{
+  const ref=DB.doc("results/"+UID),sn=await ref.get(),d={...(sn.exists?sn.data():ME)},now=new Date().toISOString(),sc={...(d.scores||{})},g=sc[c.n]||{n:0,best:0};
+  sc[c.n]={n:g.n+1,best:Math.max(g.best,pct),last:pct,pts,max,at:now};
+  d.scores=sc;d.name=ME.name;d.phone=ME.phone;d.branch=ME.branch;d.updatedAt=now;
+  await ref.set(d);ME=d;
+  const e2=document.getElementById("sv");if(e2)e2.textContent="Đã lưu kết quả ("+pct+"%) cho "+ME.name+" ("+ME.branch+").";
+ }catch(e){const e2=document.getElementById("sv");if(e2)e2.textContent="Chưa lưu được kết quả, vui lòng thử lại sau."}
+}
+async function adm(){
+ VIEW="adm";
+ app.innerHTML=`<div class="top"><button class="link" id="h">← Danh mục</button><span>Kết quả nhân viên</span></div><h1>Kết quả nhân viên</h1><div id="ad" class="hint">Đang tải...</div>`;
+ document.getElementById("h").onclick=home;
+ let rows;
+ try{const q=await DB.collection("results").get();rows=q.docs.map(d=>({id:d.id,...d.data()}))}
+ catch(e){document.getElementById("ad").textContent="Không đọc được kết quả. Chỉ chủ trang hoặc người có quyền chỉnh sửa mới xem được.";return}
+ rows.sort((a,b)=>String(a.branch||"").localeCompare(String(b.branch||""),"vi")||String(a.name||"").localeCompare(String(b.name||""),"vi"));
+ const brs=[...new Set(rows.map(r=>r.branch||""))],ad=document.getElementById("ad");
+ const draw=f=>{
+  const R=f?rows.filter(r=>r.branch===f):rows;
+  ad.className="";
+  ad.innerHTML=`<div class="row" style="margin:0 0 10px"><select id="fb" aria-label="Lọc theo chi nhánh"><option value="">Tất cả chi nhánh (${rows.length})</option>${brs.map(b=>`<option value="${E(b).replace(/"/g,"&quot;")}"${b===f?" selected":""}>${E(b)}</option>`).join("")}</select><button class="btn alt" id="csv" style="margin:0">Tải CSV</button></div><div class="tw"><table class="tb"><tr><th>Họ tên</th><th>SĐT</th><th>Chi nhánh</th>${D.map(c=>`<th>${E(c.n)}</th>`).join("")}<th>Lần cuối</th></tr>${R.map(r=>`<tr><td>${E(r.name||"")}</td><td>${E(r.phone||"")}</td><td>${E(r.branch||"")}</td>${D.map(c=>{const g=(r.scores||{})[c.n];return`<td>${g?g.best+"%":"–"}</td>`}).join("")}<td>${r.updatedAt?E(new Date(r.updatedAt).toLocaleDateString("vi-VN")):""}</td></tr>`).join("")}</table></div><p class="hint">Mỗi ô là điểm cao nhất (%) của nhân viên ở dòng sản phẩm đó.</p>`;
+  document.getElementById("fb").onchange=e=>draw(e.target.value);
+  document.getElementById("csv").onclick=()=>exportCsv(R);
+ };
+ draw("");
+}
+async function exportCsv(R){
+ const q=v=>{let t=String(v==null?"":v);if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+ const head=["Họ tên","Số điện thoại","Chi nhánh",...D.map(c=>c.n),"Lần cuối"];
+ const lines=[head,...R.map(r=>[r.name,r.phone,r.branch,...D.map(c=>{const g=(r.scores||{})[c.n];return g?g.best+"%":""}),r.updatedAt||""])].map(l=>l.map(q).join(","));
+ try{const dl=await claude.use("downloads");if(dl)await dl.save({filename:"ket-qua-quiz.csv",data:"\ufeff"+lines.join("\r\n")})}catch(e){}
+}
+
+let st={c:null,i:0,s:0,p:0,a:[],done:{}};
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const L="ABC";
+const isD=q=>!!(q[1]&&q[1].dd);
+const cnt=c=>[c.q.filter(q=>isM(q)||isD(q)).length,c.q.filter(q=>!isM(q)&&!isD(q)).length];
+function home(){
+ if(!ME)return login();
+ VIEW="home";st.c=null;
+ app.innerHTML=`${whoBar()}<h1>Bộ quiz training sản phẩm cho PC LG Subscribe</h1><div class="grid">${D.map((c,k)=>{const[m,s]=cnt(c);return`<button class="cat" data-k="${k}"><b>${E(c.n)}</b><span>${m+s} câu hỏi</span></button>`}).join("")}</div>`;
+ app.querySelectorAll(".cat").forEach(b=>b.onclick=()=>gloss(+b.dataset.k));
+ bindWho();
+}
+function gloss(k){
+ const c=D[k];if(!c.g){start(k);return}st.c=k;
+ app.innerHTML=`<div class="top"><button class="link" id="h">← Danh mục</button><span>${E(c.n)}</span></div><h1>${E(c.gt||c.n+": tính năng nổi bật")}</h1><p class="sub">Đọc nhanh các tính năng và thuật ngữ chính trước khi làm quiz.</p><dl class="gl">${c.g.map(([t,d])=>`<div class="gi"><dt>${E(t)}</dt><dd>${E(d)}</dd></div>`).join("")}</dl><div class="row"><button class="btn" id="go">Bắt đầu làm quiz</button></div>`;
+ document.getElementById("h").onclick=home;
+ document.getElementById("go").onclick=()=>start(k);
+ window.scrollTo(0,0);
+}
+function start(k){st={...st,c:k,i:0,s:0,p:0,a:[]};ask()}
+function head(){const c=D[st.c],n=c.q.length;return`<div class="top"><button class="link" id="h">← Danh mục</button><span>${E(c.n)} · câu ${st.i+1}/${n}</span></div><div class="bar"><div style="width:${st.i/n*100}%"></div></div>`}
+function ask(){
+ const c=D[st.c],q=c.q[st.i];
+ if(!isM(q))return q[1].dd?dnd(q):q[1].o?ord(q):scn(q);
+ app.innerHTML=head()+`<p class="q">${E(q[0])}</p><div>${q[1].map((t,j)=>`<button class="opt" data-j="${j}"><span class="l">${L[j]}</span><span>${E(t)}</span></button>`).join("")}</div><div id="f"></div>`;
+ document.getElementById("h").onclick=home;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+}
+function nextBtn(){
+ const last=st.i===D[st.c].q.length-1;
+ return`<button class="btn" id="nx">${last?"Xem kết quả":"Câu tiếp theo"}</button>`;
+}
+function wire(){const nx=document.getElementById("nx");nx.focus();nx.onclick=()=>{if(st.i===D[st.c].q.length-1)result();else{st.i++;ask()}}}
+function pick(j){
+ const q=D[st.c].q[st.i],ok=j===q[2];
+ if(ok)st.s++;st.a.push(j);
+ document.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(x===q[2])b.classList.add("ok");else if(x===j)b.classList.add("no")});
+ document.getElementById("f").innerHTML=`<div class="exp ${ok?"ok":"no"}" role="status"><strong>${ok?"Chính xác.":"Chưa đúng. Đáp án đúng là "+L[q[2]]+"."}</strong>${E(q[3])}</div>${q[4]?'<div class="rt">'+q[4]+'</div>':""}${nextBtn()}`;
+ wire();
+}
+function scn(q){
+ app.innerHTML=head()+`<span class="tag">Tình huống tư vấn</span><p class="q">${E(q[0])}</p><p class="hint">${q[6]?q[6].h:"Hãy viết câu trả lời như khi nói với khách: nêu <b>model nào</b>, <b>dòng sản phẩm nào</b>, <b>vì sao</b> phù hợp, và một phương án thay thế. Giá trong tình huống là giá Miniapp trả 1 lần (bảng Q4 Promotion), cần xác nhận lại khi bán."}</p><textarea id="t" rows="7" placeholder="Nhập câu trả lời của bạn..."></textarea><div id="f"><button class="btn" id="sb">Xem gợi ý trả lời</button></div>`;
+ document.getElementById("h").onclick=home;
+ document.getElementById("sb").onclick=()=>{
+  const v=document.getElementById("t").value.trim();
+  if(v.length<15){document.getElementById("t").focus();document.getElementById("t").placeholder="Hãy viết ít nhất một vài câu trước khi xem gợi ý.";return}
+  document.getElementById("t").readOnly=true;
+  const hit=new RegExp(q[1],"i").test(v);
+  document.getElementById("f").innerHTML=`<div class="exp ${hit?"ok":"no"}"><strong>${hit?(q[6]?q[6].a:"Bạn đã nêu đúng model gợi ý."):(q[6]?q[6].b:"Chưa thấy model gợi ý trong câu trả lời của bạn.")}</strong></div><div class="ans"><p>${E(q[2])}</p><p>${E(q[3])}</p><p>${E(q[4])}</p><p>${E(q[5])}</p></div><p class="hint">Tự đánh giá câu trả lời của bạn:</p><label class="ck"><input type="checkbox" id="c1"> ${q[6]?q[6].c[0]:"Tôi đã nêu đúng dòng sản phẩm"}</label><label class="ck"><input type="checkbox" id="c2"> ${q[6]?q[6].c[1]:"Tôi đã giải thích lý do gắn với nhu cầu và ngân sách của khách"}</label><label class="ck"><input type="checkbox" id="c3"> ${q[6]?q[6].c[2]:"Tôi đã đưa ra phương án thay thế để thuyết phục khách"}</label>${nextBtn()}`;
+  const nx=document.getElementById("nx"),old=nx.onclick;
+  wire();
+  const go=nx.onclick;nx.onclick=()=>{st.p+=(hit?1:0)+["c1","c2","c3"].filter(i=>document.getElementById(i).checked).length;st.a.push(null);go()};
+ };
+}
+function dnd(q){
+ const M=q[1].dd[Math.floor(Math.random()*q[1].dd.length)],P=M.p,A=M.a,n=P.length;
+ let slot=Array(n).fill(null),sel=null;
+ const order=CHIPS.map((t,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ app.innerHTML=head()+`<span class="tag">Bài tập kéo thả</span><p class="q">${E(q[0])}</p><div class="big2">${M.m}</div><div class="slots" id="sl"></div><p class="hint">Kéo từng ý nghĩa thả vào ô dưới ký tự tương ứng. Trên điện thoại: chạm vào ý nghĩa, rồi chạm vào ô. Chạm vào ô đã điền để bỏ ra.</p><div id="wn"></div><div class="pool" id="pl"></div><div id="f"><button class="btn" id="sb">Kiểm tra</button></div>`;
+ document.getElementById("h").onclick=home;
+ const bind=()=>{
+  document.querySelectorAll(".chip").forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{sel=sel===i?null:i;draw()};b.ondragstart=e=>{e.dataTransfer.setData("text/plain",String(i))}});
+  document.querySelectorAll(".slot").forEach(d=>{const k=+d.dataset.k;
+   const put=i=>{slot[k]=i;sel=null;draw()};
+   d.onclick=()=>{if(sel!=null)put(sel);else if(slot[k]!=null){slot[k]=null;draw()}};
+   d.ondragover=e=>e.preventDefault();
+   d.ondrop=e=>{e.preventDefault();const i=parseInt(e.dataTransfer.getData("text/plain"),10);if(!isNaN(i)&&!slot.includes(i))put(i)};
+   d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();d.click()}}});
+ };
+ const draw=()=>{
+  document.getElementById("sl").innerHTML=P.map((c,k)=>`<div class="sc"><div class="ltr">${c}</div><div class="slot ${slot[k]!=null?"full":""}" data-k="${k}" tabindex="0">${slot[k]!=null?E(CHIPS[slot[k]]):"Thả vào đây"}</div></div>`).join("");
+  document.getElementById("pl").innerHTML=order.filter(i=>!slot.includes(i)).map(i=>`<button class="chip ${sel===i?"sel":""}" draggable="true" data-i="${i}">${E(CHIPS[i])}</button>`).join("");
+  bind()};
+ draw();
+ document.getElementById("sb").onclick=()=>{
+  if(slot.some(v=>v==null)){document.getElementById("wn").innerHTML='<p class="hint" style="color:var(--no)">Hãy điền đủ '+n+' ô trước khi kiểm tra.</p>';return}
+  const right=slot.filter((v,k)=>v===A[k]).length;
+  document.getElementById("wn").innerHTML="";
+  document.getElementById("sl").innerHTML=P.map((c,k)=>`<div class="sc"><div class="ltr">${c}</div><div class="slot ${slot[k]===A[k]?"ok":"no"}">${E(CHIPS[slot[k]])}${slot[k]===A[k]?"":`<small>Đúng: ${E(CHIPS[A[k]])}</small>`}</div></div>`).join("");
+  document.getElementById("pl").innerHTML="";
+  document.getElementById("f").innerHTML=`<div class="exp ${right===n?"ok":"no"}" role="status"><strong>${right===n?"Chính xác.":"Đúng "+right+"/"+n+" ký tự."}</strong>${E(q[2])}</div><div class="rt">${q[3]}</div>${nextBtn()}`;
+  const nx=document.getElementById("nx");wire();const go=nx.onclick;nx.onclick=()=>{if(right===n)st.s++;st.a.push(null);go()};
+ };
+}
+function ord(q){
+ const o=q[1].o;let a=o.map((t,i)=>i);
+ do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));
+ const draw=()=>{document.getElementById("ol").innerHTML=a.map((v,k)=>`<li class="st"><span class="n">${k+1}</span><span class="stx">${E(o[v])}</span><span class="mv"><button class="mb" data-k="${k}" data-d="-1" aria-label="Chuyển lên trên">▲</button><button class="mb" data-k="${k}" data-d="1" aria-label="Chuyển xuống dưới">▼</button></span></li>`).join("");
+  document.querySelectorAll(".mb").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,d=+b.dataset.d,t=k+d;if(t<0||t>=a.length)return;[a[k],a[t]]=[a[t],a[k]];draw();const nb=document.querySelector(`.mb[data-k="${t}"][data-d="${d}"]`);if(nb)nb.focus()})};
+ app.innerHTML=head()+`<span class="tag">Tình huống tư vấn</span><p class="q">${E(q[0])}</p><p class="hint">Dùng nút ▲ ▼ để sắp xếp các bước theo đúng thứ tự trong hướng dẫn của MIC, rồi bấm Kiểm tra.</p><ol id="ol" class="ol"></ol><div id="f"><button class="btn" id="sb">Kiểm tra thứ tự</button></div>`;
+ document.getElementById("h").onclick=home;draw();
+ document.getElementById("sb").onclick=()=>{
+  const right=a.filter((v,k)=>v===k).length,pts=Math.round(right/o.length*4);
+  document.getElementById("ol").innerHTML=a.map((v,k)=>`<li class="st ${v===k?"ok":"no"}"><span class="n">${k+1}</span><span class="stx">${E(o[v])}${v===k?"":`<br><small>Bước này đúng ra là bước ${v+1}.</small>`}</span></li>`).join("");
+  document.getElementById("f").innerHTML=`<div class="exp ${right===o.length?"ok":"no"}" role="status"><strong>${right===o.length?"Chính xác, đúng thứ tự.":"Đúng "+right+"/"+o.length+" bước."}</strong></div><div class="ans"><p><b>Thứ tự đúng:</b></p><ol>${o.map(t=>`<li>${E(t)}</li>`).join("")}</ol><p>${E(q[2])}</p></div>${nextBtn()}`;
+  const nx=document.getElementById("nx");wire();const go=nx.onclick;nx.onclick=()=>{st.p+=pts;st.a.push(null);go()};
+ };
+}
+function result(){
+ const c=D[st.c],[m,s]=cnt(c);
+ const sc=m?`${st.s}/${m}`:"-",ps=s?`${st.p}/${s*4}`:"-";
+ st.done[st.c]=`${sc} · TH ${ps}`;
+ const wrong=c.q.map((q,i)=>[q,i]).filter(([q,i])=>isM(q)&&st.a[i]!==q[2]);
+ app.innerHTML=`<div class="top"><span>${E(c.n)}</span></div><div class="score">${st.s}/${m}</div><p>Trắc nghiệm đúng ${st.s}/${m}. Tình huống tự đánh giá: ${ps} tiêu chí (theo gợi ý trả lời của từng tình huống).</p>${wrong.length?`<h2 style="font-size:1.1rem">Cần xem lại</h2>${wrong.map(([q,i])=>`<div class="rev"><p><b>${E(q[0])}</b></p><p class="m">Bạn chọn: ${E(q[1][st.a[i]])}</p><p>Đúng: ${E(q[1][q[2]])}</p><p class="m">${E(q[3])}</p></div>`).join("")}`:""}<p id="sv" class="hint"></p><div class="row"><button class="btn" id="r">Làm lại</button><button class="btn alt" id="h">Chọn dòng khác</button></div>`;
+ document.getElementById("r").onclick=()=>start(st.c);
+ persist(c,m,s);
+ document.getElementById("h").onclick=home;
+}
+login();
+</script>
+</body>
+</html>
